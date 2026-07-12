@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我从达尔文那里学到的投资知识 · 读书蒸馏</title>
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --ink: #1a1a1a; --ink-soft: #444; --muted: #888; --faint: #bbb;
+  --bg: #fdfcf8; --card-bg: #fff; --surface: #f7f6f0;
+  --line: #e6e3da; --line-strong: #d4d0c4;
+  --brand: #2a6e5a; --brand-light: #3c8c74; --brand-bg: #edf5f1;
+  --accent: #c04a3a; --accent-bg: #fdf0ed;
+  --gold: #b8892f; --gold-bg: #faf3e0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06); --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+  --font-body: "Noto Serif SC", "Source Han Serif SC", Georgia, "Songti SC", serif;
+  --font-display: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+  --max-w: 740px;
+  /* mindmap */
+  --mm-bg: #0f2a25; --mm-node-fill: #1e5c4a; --mm-node-hover: #2a7d65;
+  --mm-root-fill: #b8892f; --mm-root-text: #fff;
+  --mm-text: #e8ede8; --mm-sub: #9db8ad; --mm-line: #3a6b5a;
+  --mm-chip: rgba(255,255,255,.1); --mm-chip-border: rgba(255,255,255,.2);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#1a1815;--card-bg:#24211d;--ink:#e4ded6;--ink-soft:#b8b0a8;--muted:#8a8278;--faint:#5c564e;--surface:#221f1b;--line:#3a342c;--line-strong:#4a443a;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);--brand-bg:#1a2f28;--accent-bg:#2f1e1a;--gold-bg:#2f2818; }
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--brand);z-index:9999;transition:width .1s linear;width:0}
+
+/* ===== HEADER ===== */
+.site-header{background:var(--card-bg);border-bottom:4px solid var(--brand);padding:2.5rem 1.5rem 2rem;text-align:center}
+.site-header h1{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--ink);margin-bottom:.4rem;line-height:1.3;max-width:var(--max-w);margin-left:auto;margin-right:auto}
+.site-header .meta{color:var(--muted);font-size:.9rem;margin-bottom:.8rem}
+.site-header .punchline{max-width:var(--max-w);margin:1.2rem auto 0;color:var(--ink-soft);font-size:.92rem;line-height:1.75}
+
+/* ===== HERO QUESTION ===== */
+.hero-q{max-width:var(--max-w);margin:2rem auto 0;padding:0 1.5rem;font-size:1.25rem;color:var(--accent);font-weight:700;text-align:center}
+
+/* ===== STICKY TABS ===== */
+nav.tabs{display:flex;gap:0;max-width:var(--max-w);margin:2rem auto 0;padding:0 .5rem;position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav.tabs button{flex:1;min-width:0;padding:.7rem .4rem .6rem;border:none;background:none;cursor:pointer;font-family:var(--font-display);font-size:.78rem;color:var(--muted);transition:.2s;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;line-height:1.3;white-space:nowrap}
+nav.tabs button:hover{color:var(--brand)}
+nav.tabs button.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+
+/* ===== CONTENT AREA ===== */
+.bd{max-width:var(--max-w);margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.panel{display:none;animation:fadeIn .35s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== TYPOGRAPHY ===== */
+h2{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1.5px solid var(--line)}
+h3{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--ink-soft);margin:1.75rem 0 .6rem}
+h4{font-size:.95rem;font-weight:700;color:var(--ink-soft);margin:1rem 0 .4rem}
+
+/* ===== NAPKIN CARD ===== */
+.napkin-card{border:1.5px solid var(--line-strong);border-radius:var(--radius-lg);padding:2rem;margin:1.5rem 0;background:var(--card-bg);box-shadow:var(--shadow-sm)}
+.napkin-card .formula{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--accent);text-align:center;margin-bottom:1rem;letter-spacing:.02em}
+.napkin-card .formula-read{color:var(--ink-soft);font-size:.92rem;line-height:1.8;margin-bottom:1.2rem;text-align:center}
+.napkin-card .one-liner{font-style:italic;color:var(--brand);font-size:1rem;text-align:center;padding-top:1rem;border-top:1px dashed var(--line)}
+
+/* ===== MINDMAP WRAPPER ===== */
+.mm-section h2{margin-bottom:.5rem}
+.mm-controls{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap}
+.mm-controls button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 10px;font-size:.78rem;cursor:pointer;color:var(--ink-soft);font-family:var(--font-display);transition:.15s}
+.mm-controls button:hover{background:var(--brand-bg);color:var(--brand);border-color:var(--brand)}
+.mm-wrap{background:var(--mm-bg);border-radius:var(--radius-lg);overflow:hidden;position:relative;box-shadow:var(--shadow-md);margin:1rem 0;user-select:none}
+.mm-wrap svg{display:block;width:100%;height:auto;cursor:grab}
+.mm-wrap svg:active{cursor:grabbing}
+.mm-wrap .mm-tip{position:absolute;bottom:8px;right:12px;color:var(--mm-sub);font-size:.7rem;font-family:var(--font-display);pointer-events:none;opacity:.7}
+.mm-wrap .mm-tip kbd{background:var(--mm-chip);border:1px solid var(--mm-chip-border);border-radius:3px;padding:1px 4px;font-size:.65rem;margin:0 2px}
+
+/* ===== SOUL BLOCK ===== */
+.soul-block{border:2px solid var(--gold);border-radius:var(--radius-lg);background:var(--gold-bg);padding:1.8rem;margin:2rem 0}
+.soul-block .soul-title{font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.soul-block .soul-sub{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+.soul-block .soul-intro{color:var(--ink-soft);font-size:.9rem;line-height:1.75;margin-bottom:1.5rem}
+.soul-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.soul-item{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:1rem 1.2rem}
+.soul-item .si-label{font-weight:700;color:var(--brand);font-size:.95rem;margin-bottom:.5rem}
+.soul-item .si-body{color:var(--ink-soft);font-size:.85rem;line-height:1.7;margin-bottom:.5rem}
+.soul-item .si-points{padding-left:1rem;list-style:disc}
+.soul-item .si-points li{color:var(--muted);font-size:.82rem;margin:.15rem 0}
+@media(max-width:600px){.soul-row{grid-template-columns:1fr}}
+
+/* ===== CORE IDEAS GRID ===== */
+.ideas-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.idea-card{border:1.5px solid var(--line);border-radius:var(--radius-md);padding:1.2rem;background:var(--card-bg);cursor:pointer;transition:all .25s ease;box-shadow:var(--shadow-sm)}
+.idea-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--brand-light)}
+.idea-card.primary{grid-column:1/-1;border-left:4px solid var(--accent)}
+.idea-card .ic-label{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;line-height:1.45}
+.idea-card .ic-analogy{font-size:.82rem;color:var(--brand);font-style:italic;margin-bottom:.6rem;line-height:1.5}
+.idea-card .ic-detail{display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.84rem;color:var(--ink-soft);line-height:1.7}
+.idea-card.expanded .ic-detail{display:block}
+.idea-card .ic-toggle{font-size:.75rem;color:var(--muted);margin-top:.5rem}
+.idea-card.expanded .ic-toggle{color:var(--brand)}
+@media(max-width:600px){.ideas-grid{grid-template-columns:1fr}}
+
+/* ===== CHAPTER FOLDABLE CARDS ===== */
+.ch-list{margin:1rem 0}
+.progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--muted)}
+.progress-row button{background:none;border:1px solid var(--line);border-radius:var(--radius-sm);padding:3px 10px;cursor:pointer;font-size:.75rem;color:var(--ink-soft);font-family:var(--font-display)}
+.progress-row button:hover{background:var(--brand-bg);color:var(--brand)}
+.ch-card{border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:.75rem;overflow:hidden;background:var(--card-bg);transition:box-shadow .2s}
+.ch-card:hover{box-shadow:var(--shadow-sm)}
+.ch-card .ch-header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;cursor:pointer;transition:background .15s}
+.ch-card .ch-header:hover{background:var(--surface)}
+.ch-card .ch-num{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;font-family:var(--font-display)}
+.ch-card .ch-info{flex:1;min-width:0}
+.ch-card .ch-h3{font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:.15rem}
+.ch-card .ch-summary{font-size:.78rem;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ch-card .ch-arrow{flex-shrink:0;width:20px;height:20px;display:flex;align-items:center;justify-content:center;transition:transform .3s;color:var(--muted);font-size:.7rem}
+.ch-card.expanded .ch-arrow{transform:rotate(90deg)}
+.ch-card .ch-body{display:none;padding:0 1.2rem 1.2rem;border-top:1px solid var(--line);margin:0 1.2rem}
+.ch-card.expanded .ch-body{display:block;animation:fadeIn .25s ease}
+.ch-body .ch-narrative{color:var(--ink-soft);font-size:.9rem;line-height:1.8;margin:1rem 0}
+.ch-body .ch-excerpts{margin-top:.8rem}
+.ch-body .ch-excerpts blockquote{border-left:3px solid var(--gold);padding:.5rem 1rem;margin:.4rem 0;font-style:italic;font-size:.85rem;color:var(--muted);background:var(--gold-bg);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+
+/* ===== QUOTE CARDS INLINE ===== */
+.quote-inline{margin:1rem 0;padding:.8rem 1.2rem;border-left:3px solid var(--brand);background:var(--brand-bg);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;font-size:.88rem;color:var(--ink-soft)}
+.quote-inline.featured{border-left-color:var(--accent);background:var(--accent-bg)}
+.quote-inline .q-text{margin-bottom:.3rem;line-height:1.7}
+.quote-inline .q-meta{font-size:.75rem;color:var(--muted);font-style:normal}
+.quote-inline .q-note{font-size:.78rem;color:var(--gold);font-style:normal;margin-bottom:.2rem}
+
+/* ===== JUDGE TAB ===== */
+.verdict-bar{border:2px solid var(--line-strong);border-radius:var(--radius-md);padding:1rem 1.3rem;margin:1rem 0;background:var(--card-bg);font-size:.9rem;color:var(--ink-soft);line-height:1.7}
+.tension-item{border:1px solid var(--gold);border-radius:var(--radius-md);padding:1rem 1.2rem;margin:.75rem 0;background:var(--gold-bg)}
+.tension-item .t-a{font-size:.88rem;color:var(--ink);margin-bottom:.3rem}
+.tension-item .t-b{font-size:.88rem;color:var(--accent);margin-bottom:.3rem}
+.tension-item .t-note{font-size:.82rem;color:var(--muted);font-style:italic;margin-top:.4rem}
+.crit-quad{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.crit-box{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:1rem}
+.crit-box h4{color:var(--accent);font-size:.9rem;margin-bottom:.5rem}
+.crit-box li{color:var(--ink-soft);font-size:.82rem;margin:.25rem 0;padding-left:.5rem;list-style:disc inside}
+@media(max-width:600px){.crit-quad{grid-template-columns:1fr}}
+
+/* ===== ACTION TAB ===== */
+.action-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:1.2rem;margin:.75rem 0;background:var(--card-bg);box-shadow:var(--shadow-sm)}
+.action-card .ac-step{display:inline-block;background:var(--brand);color:#fff;padding:.15rem .6rem;border-radius:3px;font-size:.72rem;font-family:var(--font-display);font-weight:700;margin-bottom:.5rem}
+.action-card .ac-label{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.action-card .ac-explain{font-size:.85rem;color:var(--ink-soft);line-height:1.7;margin-bottom:.6rem}
+.action-card .ac-detail{font-size:.84rem;color:var(--muted);line-height:1.7;padding-left:.8rem;border-left:2px solid var(--brand-light)}
+
+/* ===== RULES & MODELS ===== */
+.rule-card,.model-card{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.9rem 1.1rem;margin:.6rem 0;box-shadow:var(--shadow-sm)}
+.rule-card .rw{font-size:.82rem;color:var(--muted);margin-bottom:.2rem}
+.rule-card .rw strong{color:var(--accent)}
+.rule-card .rd{font-size:.88rem;color:var(--ink-soft);font-weight:700;margin-bottom:.2rem}
+.rule-card .rb{font-size:.78rem;color:var(--muted)}
+.model-card .mm-name{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.model-card .mm-ev,.model-card .mm-boundary,.model-card .mm-apply{font-size:.8rem;color:var(--muted);margin:.15rem 0}
+.model-card .mm-apply{color:var(--brand);font-style:italic}
+
+/* ===== SELF CHECK ===== */
+.sc-item{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.sc-item .sc-q{font-weight:700;color:var(--ink);font-size:.9rem}
+.sc-item .sc-f{font-size:.8rem;color:var(--muted);margin-top:.2rem;padding-left:.5rem}
+
+/* ===== CONCEPT INDEX ===== */
+.concept-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.concept-chip{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:.3rem .8rem;font-size:.8rem;color:var(--ink-soft);cursor:default;font-family:var(--font-display)}
+.concept-chip:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ===== BACK TO TOP ===== */
+.back-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border-radius:50%;background:var(--card-bg);border:1px solid var(--line);box-shadow:var(--shadow-md);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--muted);opacity:0;transform:translateY(16px);transition:all .3s;z-index:200;pointer-events:none}
+.back-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-top:hover{color:var(--brand);border-color:var(--brand)}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);max-width:var(--max-w);margin:0 auto}
+footer a{color:var(--brand);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  body{font-size:16px}
+  .site-header h1{font-size:1.5rem}
+  .site-header{padding:1.8rem 1rem 1.5rem}
+  nav.tabs button{font-size:.7rem;padding:.5rem .2rem .45rem}
+  .bd{padding:1.5rem 1rem 4rem}
+  .napkin-card{padding:1.3rem}
+  .napkin-card .formula{font-size:1rem}
+  .ch-card .ch-header{padding:.75rem 1rem}
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress-bar"></div>
+<header class="site-header">
+  <h1>我从达尔文那里学到的投资知识</h1>
+  <div class="meta">普拉克·普拉萨德 · 2023 · 论说</div>
+  <div class="punchline">一位印度基金经理用20年阅读进化论，将达尔文的洞见淬炼成一套反直觉的投资哲学。他管理的基金15年年化回报20.3%，比市场高出近11个百分点——秘诀不是预测未来，而是承认无知、拒绝预测、几乎不卖。</div>
+</header>
+<div class="hero-q">如何在充满不确定性的市场中，用一套简单到近乎愚蠢的投资流程，持续跑赢绝大多数专业基金经理？</div>
+<nav class="tabs" id="main-tabs" role="tablist">
+  <button data-tab="glance" role="tab" aria-selected="true" class="active">全书速览<br><small>先看全貌</small></button>
+  <button data-tab="full" role="tab" aria-selected="true">逐章精读<br><small>一章一章读</small></button>
+  <button data-tab="judge" role="tab" aria-selected="true">批判与评价<br><small>别急着全信</small></button>
+  <button data-tab="action" role="tab" aria-selected="true">行动清单<br><small>读完这么用</small></button>
+  <button data-tab="extend" role="tab" aria-selected="true">延伸阅读<br><small>接着读什么</small></button>
+</nav>
+<div class="bd">
+<section class="panel active" id="glance">
+<h2>餐巾纸背面</h2>
+<div class="napkin-card">
+  <div class="formula">投资成功 ≈ 规避重大风险 × 以合理价格买入高质量企业 × 永久持有</div>
+  <div class="formula-read">为什么用乘号不用加号：三项任一项为零，整条公式归零——规避了风险却买入劣质企业是零，买了好企业却频繁卖出也是零。乘法里缺一根就全盘坍塌，加法能以长补短，乘法不行。</div>
+  <div class="one-liner">识别少数卓越企业，在众人恐慌时买入，然后像达尔文观察进化一样耐心等待——复利会完成其余一切。</div>
+</div>
+<div class="mm-section">
+<h2>思维导图</h2>
+<div class="mm-controls">
+  <button onclick="mmZoomIn()" title="放大">+</button>
+  <button onclick="mmZoomOut()" title="缩小">−</button>
+  <button onclick="mmReset()" title="复位">↺</button>
+  <button onclick="mmFullscreen()" title="全屏">⛶</button>
+</div>
+<div class="mm-wrap" id="mm-container">
+<svg viewBox="0 0 1200 900" id="mm-svg" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="900" fill="var(--mm-bg)"/>
+<text x="600" y="28" text-anchor="middle" font-size="13" fill="var(--mm-sub)" font-family="var(--font-display)">纳兰达投资流程的因果骨架：从进化论到超额回报</text>
+<path d="M600,96 C600,106.0 600,106.0 600,116" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="106.0" font-size="9" fill="var(--mm-sub)">推导</text>
+<path d="M600,164 C600,174.0 600,174.0 600,184" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="174.0" font-size="9" fill="var(--mm-sub)">缩小范围</text>
+<path d="M600,232 C600,242.0 600,242.0 600,252" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="242.0" font-size="9" fill="var(--mm-sub)">筛选</text>
+<path d="M600,300 C600,310.0 600,310.0 600,320" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="310.0" font-size="9" fill="var(--mm-sub)">交叉验证</text>
+<path d="M600,368 C600,378.0 600,378.0 600,388" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="378.0" font-size="9" fill="var(--mm-sub)">最终确认</text>
+<path d="M600,436 C600,446.0 600,446.0 600,456" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="446.0" font-size="9" fill="var(--mm-sub)">产出</text>
+<path d="M600,164 C600,310.0 600,310.0 600,456" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="310.0" font-size="9" fill="var(--mm-sub)">排除</text>
+<path d="M600,504 C600,514.0 600,514.0 600,524" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="514.0" font-size="9" fill="var(--mm-sub)">等待时机</text>
+<path d="M600,572 C600,582.0 600,582.0 600,592" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="582.0" font-size="9" fill="var(--mm-sub)">持有</text>
+<path d="M600,640 C600,650.0 600,650.0 600,660" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="650.0" font-size="9" fill="var(--mm-sub)">释放</text>
+<path d="M600,708 C600,718.0 600,718.0 600,728" stroke="var(--mm-line)" stroke-width="1.8" fill="none" marker-end="url(#mm-arrow)"/>
+<text x="730" y="718.0" font-size="9" fill="var(--mm-sub)">产生</text>
+<g class="mm-node" data-node-id="n1" data-chapter="1" style="cursor:pointer">
+<rect x="500" y="50" width="200" height="44" rx="6" fill="var(--mm-root-fill)" opacity="0.9"/>
+<text x="600" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">进化论洞见</text>
+<text x="600" y="86" text-anchor="middle" font-size="9" fill="var(--mm-sub)">拒绝预测、依赖历史</text>
+</g>
+<g class="mm-node" data-node-id="n2" data-chapter="1" style="cursor:pointer">
+<rect x="500" y="118" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">六大风险规避</text>
+<text x="600" y="154" text-anchor="middle" font-size="9" fill="var(--mm-sub)">骗子/杠杆/并购瘾/快变行业</text>
+</g>
+<g class="mm-node" data-node-id="n3" data-chapter="2" style="cursor:pointer">
+<rect x="500" y="186" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="206" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">ROCE筛选</text>
+<text x="600" y="222" text-anchor="middle" font-size="9" fill="var(--mm-sub)">&gt;20%，择一得众</text>
+</g>
+<g class="mm-node" data-node-id="n4" data-chapter="3" style="cursor:pointer">
+<rect x="500" y="254" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">稳健性验证</text>
+<text x="600" y="290" text-anchor="middle" font-size="9" fill="var(--mm-sub)">七要素多层次</text>
+</g>
+<g class="mm-node" data-node-id="n5" data-chapter="6" style="cursor:pointer">
+<rect x="500" y="322" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="342" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">趋同模板匹配</text>
+<text x="600" y="358" text-anchor="middle" font-size="9" fill="var(--mm-sub)">外部视角，历史重演</text>
+</g>
+<g class="mm-node" data-node-id="n6" data-chapter="7" style="cursor:pointer">
+<rect x="500" y="390" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">高成本信号解码</text>
+<text x="600" y="426" text-anchor="middle" font-size="9" fill="var(--mm-sub)">只信业绩与传闻调研</text>
+</g>
+<g class="mm-node" data-node-id="n7" data-chapter="8" style="cursor:pointer">
+<rect x="500" y="458" width="200" height="44" rx="20" fill="#8a6d22" opacity="0.9"/>
+<text x="600" y="478" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">优质企业池</text>
+<text x="600" y="494" text-anchor="middle" font-size="9" fill="var(--mm-sub)">75-80家</text>
+</g>
+<g class="mm-node" data-node-id="n8" data-chapter="8" style="cursor:pointer">
+<rect x="500" y="526" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="546" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">恐慌中买入</text>
+<text x="600" y="562" text-anchor="middle" font-size="9" fill="var(--mm-sub)">利用股价间断事件</text>
+</g>
+<g class="mm-node" data-node-id="n9" data-chapter="9" style="cursor:pointer">
+<rect x="500" y="594" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="614" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">永久持有</text>
+<text x="600" y="630" text-anchor="middle" font-size="9" fill="var(--mm-sub)">永不因估值卖出</text>
+</g>
+<g class="mm-node" data-node-id="n10" data-chapter="10" style="cursor:pointer">
+<rect x="500" y="662" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="682" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">复利效应</text>
+<text x="600" y="698" text-anchor="middle" font-size="9" fill="var(--mm-sub)">达尔文的大象推演</text>
+</g>
+<g class="mm-node" data-node-id="n11" data-chapter="10" style="cursor:pointer">
+<rect x="500" y="730" width="200" height="44" rx="6" fill="var(--mm-node-fill)" opacity="0.9"/>
+<text x="600" y="750" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--mm-text)" font-family="var(--font-display)">超额回报</text>
+<text x="600" y="766" text-anchor="middle" font-size="9" fill="var(--mm-sub)">15年20.3%年化</text>
+</g>
+<defs>
+<marker id="mm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+<path d="M0,0 L10,5 L0,10 Z" fill="var(--mm-line)"/>
+</marker>
+</defs>
+</svg>
+<div class="mm-tip">🖱 滚轮缩放 · 拖动平移 · 双击复位 · <kbd>F</kbd> 全屏</div>
+</div>
+</div>
+<h2>书魂</h2>
+<div class="soul-block">
+  <div class="soul-title">不买比会买重要一百倍，不卖比会卖重要一千倍</div>
+  <div class="soul-sub">投资界最深的反直觉洞见：卓越投资者首先是卓越的拒绝者和坚守者</div>
+  <div class="soul-intro">几乎所有投资书籍都在教你“买什么”和“何时卖”。普拉萨德却用进化论证明：I类错误（买错）的代价远大于II类错误（错过），而频繁卖出是摧毁复利的头号杀手。全书最核心的反直觉主张：把80%的精力花在“不买什么”和“不卖什么”上。</div>
+<div class="soul-row">
+<div class="soul-item"><div class="si-label">常规思维</div>
+<div class="si-body">投资者天然关注“买什么”——寻找下一个十倍股、研究新兴赛道、追逐主题热点。卖出同样被过度关注——止损线、目标价、估值过高就卖、风格轮动调整。整个行业的文化奖励“行动”而非“不行动”。</div>
+<ul class="si-points"><li>输入：大量时间花在选股和择时上</li><li>机理：行动偏见——做点什么总比什么都不做强</li><li>输出：高换手率 → 高交易成本 → 长期跑输市场</li></ul></div>
+<div class="soul-item"><div class="si-label">纳兰达的进化论视角</div>
+<div class="si-body">自然界的猎食者、猎物、植物都把“不犯错”置于“不错过”之上——大黄蜂宁可挨饿也要避开可能有蜘蛛的花朵。进化40亿年的教训是：一次致命行动（I类错误）足以灭绝整个物种，错过一百次机会（II类错误）最多饿一两顿。卖出同理：达尔文地雀的喙在短期内剧烈波动，长期却几乎不变——优质企业的股价波动不是卖出信号，而是买入机会。</div>
+<ul class="si-points"><li>输入：80%精力花在“不买什么”——六大禁区排除90%的企业</li><li>机理：I类错误的代价是不可逆的；股价短期波动≠业务质变</li><li>输出：15年仅卖出10次，90%收益来自不到2%的交易日</li></ul></div>
+</div></div>
+<h2>核心观点</h2>
+<div class="ideas-grid">
+<div class="idea-card primary" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">1. I类错误比II类错误致命得多——投资的第一原则是避免致命错误，而不是不错过机会 ★ 核心观点</div>
+  <div class="ic-analogy">邻居报低价你不会贱卖房子，但持股一跌你就慌着割肉——你对自己最大的资产（你的投资组合）远没有对一套房子有耐心。</div>
+  <div class="ic-detail"><strong>解释：</strong>数学模型证明：将I类错误率从20%降至10%，成功率从57%提升至73%（提升16个百分点）；同等幅度降低II类错误率，成功率仅提升至60%（提升3个百分点）。自然界的一切——大黄蜂、鹿、猎豹、植物——都遵循“避害优先于趋利”的策略。<br><br><strong>证据：</strong>巴菲特的“永不亏钱”两条铁律；作者在华平投资时因投资骗子企业亏损5000万美元；拜耳收购孟山都的机会成本估算达900-1000亿欧元</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">2. 只需ROCE一个筛选指标，就能连带获得企业的全部优质属性——这是「生长相关性」的投资版本</div>
+  <div class="ic-analogy">就像判断一个学生的综合能力，不需要考十门课——看他的数学成绩就够了。数学好的学生，逻辑、自律、学习方法通常也强。</div>
+  <div class="ic-detail"><strong>解释：</strong>别利亚耶夫筛选银狐的“温顺性”，连带改变了毛色、耳形、尾巴等数十种性状。纳兰达仅筛选ROCE&gt;20%，就自然排除了劣质企业：高ROCE通常意味着强竞争优势、优秀管理团队、高效资本配置。投资组合30家企业的历史ROCE中位数约42%。<br><br><strong>证据：</strong>别利亚耶夫的银狐实验（60余年）；Costco以3%营业利润率实现22% ROCE vs Tiffany以19%利润率仅16% ROCE——ROCE揭示真实经营效率</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">3. 企业的多层次稳健性是长期成功的先决条件——只有足够稳健的企业才有资格进化</div>
+  <div class="ic-analogy">就像你买房子时会检查地基、屋顶、管道、电路——任何一处出问题都可能导致灾难。好的企业就是所有系统都冗余坚固的房子。</div>
+  <div class="ic-detail"><strong>解释：</strong>遗传密码用64种密码子编码20种氨基酸（高度冗余），84%的氨基酸改变不影响蛋白质功能。企业同样需要客户分散、零负债、高壁垒、管理稳定等多层稳健性——在危机中不仅能存活，还能扩大优势。Page Industries在疫情期间市场份额从66%升至70%。<br><br><strong>证据：</strong>WNS客户集中度从55%降至25%后稳健性增强；沃尔玛15年不并购、国际拓展通过合资试水——「审慎风险」策略</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card primary" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">4. 区分近因与终极原因是投资者的核心能力——对宏观和股价的每一次反应都是巴甫洛夫式的条件反射 ★ 核心观点</div>
+  <div class="ic-analogy">你因为感冒咳嗽就以为自己得了肺癌——这就是把近因（咳嗽）当成终极原因（癌症）的日常版本。</div>
+  <div class="ic-detail"><strong>解释：</strong>恩斯特·迈尔1961年提出：迁徙鸟类的近因是日照和气温，终极原因是数百万年自然选择。投资者却不断对GDP、利率、新闻做出条件反射。经济学家150次经济衰退预测错148次。2008年和2020年恐慌中，纳兰达逆势买入的量超过正常年份的数十倍。<br><br><strong>证据：</strong>1997年亚洲金融危机：道指跌7%，沃尔玛跌6%，6个月后涨57%；2020年疫情：纳兰达单月投资额超前四年总和的12%</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">5. DCF分析在数学上是自欺欺人——10个变量的预测综合准确率仅35%，不如直接看历史</div>
+  <div class="ic-analogy">预测明天下不下雨都可能出错，有人却信誓旦旦告诉你一家公司五年后的自由现金流是多少——你信谁？</div>
+  <div class="ic-detail"><strong>解释：</strong>即使每个变量预测准确率高达90%，10个变量的综合准确率仅0.9^10≈35%。而DCF需要的变量远不止10个。达尔文不做预测，只解读历史——投资者也应如此。纳兰达不做任何财务预测，只整理过去十年的历史数据，买入估值看往绩市盈率（中位数14.9倍）。<br><br><strong>证据：</strong>达尔文的地质笔记1383页vs动物学笔记仅368页——他花在研究历史上的时间远超描述现在；贝森宾德90年数据证明历史高ROCE企业长期跑赢</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">6. 永远只投资有多个时空验证的商业模式——不问“这个公司好不好”，只问“这个模式在别处成功过吗”</div>
+  <div class="ic-analogy">你想开一家餐厅，最该做的是去三条街以外的成功餐厅看看它们怎么做的，而不是盯着隔壁刚开业就排长队的网红店。</div>
+  <div class="ic-detail"><strong>解释：</strong>加勒比四个岛屿的安乐蜥各自独立演化出六种相同生态形态。投资同理：Naukri只有在证明“全球7家领先招聘网站都有30-40%利润率”和“黄页业务网络效应”后才被买入。航空业趋同数据：2000-2014年全球航空业连续15年未能覆盖资本成本——所以永远不投。<br><br><strong>证据：</strong>Naukri/InfoEdge趋同验证；航空业ROE中位数仅6.8%的趋同数据；卡尼曼课程开发案例（内部视角2年vs外部视角8年）</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">7. 只相信代价高昂的信号——过往业绩和传闻调研是唯一可信的信息来源</div>
+  <div class="ic-analogy">如果一个男生追你时说“我会对你好一辈子”，成本为零；如果他拿出过去十年里每一年的聊天记录、朋友圈截图和共同朋友的证词——信号的可信度就完全不同了。</div>
+  <div class="ic-detail"><strong>解释：</strong>扎哈维的累赘原理：虹鳉的鲜艳颜色之所以可信，因为代价是更高的被捕食风险。投资界中，管理层访谈、新闻稿、盈利指引都是零成本信号。只有十年以上的经营和财务业绩才是高成本信号（造假需要维持十年一致性，近乎不可能），传闻调研同样高成本（花费数月与经销商、对手、前员工交谈）。<br><br><strong>证据：</strong>安东尼·博尔顿在中国失败（误信低成本信号）；Wirecard欺诈（29位分析师中23位给买入评级）；传闻调研帮助纳兰达避开一家造假公司的98%市值损失</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">8. 优质企业的短期股价波动不反映任何基本面变化——短期波动是用来买入的，不是用来卖出的</div>
+  <div class="ic-analogy">你的孩子今天数学考了60分，你会立刻把他转学吗？你不会——因为你知道一次考试不代表能力。但你的股票跌了20%，你就想卖了。</div>
+  <div class="ic-detail"><strong>解释：</strong>库滕发现：棕熊臼齿在8000年周期内进化速率为13.8达尔文单位，在40万年周期内仅为0.41——短期变化大、长期几乎不变。欧莱雅13年间经历65条负面新闻，核心业务不变，股价仍涨4.5倍。纳兰达15年仅卖出10次，其中仅3次因资本配置错误。<br><br><strong>证据：</strong>格兰特夫妇的达尔文地雀40年观测：喙在一年内变化5-6%，20-30年内几乎无变化；欧莱雅2009-2021年负面新闻vs业务数据对比</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">9. 商业世界的停滞是常态——优秀企业持续优秀，糟糕企业持续糟糕，所以操作越少越好</div>
+  <div class="ic-analogy">你班上那个从小学到高中一直考第一的同学，大概率大学还是第一。而你期待那个倒数的人突然爆发——你在股市里每天都这么下注。</div>
+  <div class="ic-detail"><strong>解释：</strong>古尔德的间断平衡理论：物种形态长期停滞。财富500强40-45%在60年间持续卓越，97-99%的非卓越企业从未成功。三大推论：默认不买（因为大多数企业无法变好）；买了不卖（因为好企业会一直好）；只在历史性恐慌中买入（利用股价间断事件）。<br><br><strong>证据：</strong>财富500强60年数据；高利润企业10年后仍高利润的概率83%；贝森宾德26300只股票研究——51%一文不值</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+  <div class="ic-label">10. 复利最被低估的特征不是力量，而是延迟——它在很长时间里看起来像什么都没发生</div>
+  <div class="ic-analogy">你在健身房里练了一个月，照镜子看不到变化就放弃了。但你不知道的是，坚持到第六个月的人，90%都看到了显著效果。</div>
+  <div class="ic-detail"><strong>解释：</strong>达尔文的大象推演：一对大象500年后后代1500万。澳大利亚24只兔子前35年「仅」90万只（几乎看不见），第55年3.5亿只。Havell 90%的收益来自8.5年中仅1.3%的交易日。贝森宾德数据：前1%的公司（持有47年）贡献了股市财富的74%。<br><br><strong>证据：</strong>Havell和Page的“关键交易日”分析——90%收益集中在不到2%的交易日；谢尔比·戴维斯从5万美元到3.7亿美元；作者Page投资从455卢比到48873卢比（107倍）</div>
+  <div class="ic-toggle">点击展开详情 ▾</div>
+</div>
+</div>
+</section>
+<section class="panel" id="full">
+<h2>概念速查</h2>
+<div class="concept-chips">
+<span class="concept-chip" title="不等于“永远不投资”——而是把“不买”当作默认状态，只在异常有利时才行动">I类错误与II类错误</span>
+<span class="concept-chip" title="不是“ROCE万能论”——它是初筛工具，之后还需稳健性、趋同模板、信号验证三层检查">生长相关性（择一得众）</span>
+<span class="concept-chip" title="稳健≠僵化——稳健性恰恰是进化能力的前提，恐龙稳健但缺乏“审慎风险”能力最终灭绝">多层次稳健性</span>
+<span class="concept-chip" title="不是“完全不看宏观”——是“不让宏观驱动投资决策”，恐慌中逆势买入恰恰需要识别宏观恐慌提供了什么机会">近因与终极原因</span>
+<span class="concept-chip" title="不是“只投古老行业”——新兴行业缺乏趋同证据，所以避开；这是风险规避，不是偏见">趋同进化与外部视角</span>
+<span class="concept-chip" title="不是“管理层都在撒谎”——是“即便诚实的陈述也是低成本信号，无法作为决策依据”">累赘原理（高成本信号）</span>
+<span class="concept-chip" title="“停滞”不意味着企业不增长——达乐公司2011-2021年营收增长2.5倍，但商业模式本质没变">间断平衡与商业停滞</span>
+<span class="concept-chip" title="不是“不关心失败”——是要避免致命失败（I类错误），允许小失败（II类错误）被大赢家覆盖">生物复利与财富复利</span>
+</div>
+<h2>逐章精读</h2>
+<div class="progress-row"><span>共 10 章</span><button onclick="expandAll()">全部展开</button><button onclick="collapseAll()">全部折叠</button></div>
+<div class="ch-list">
+<div class="ch-card" id="ch-1">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">1</div>
+    <div class="ch-info"><div class="ch-h3">卓越的投资者首先是卓越的拒绝者——学会不买比学会买重要一百倍</div>
+    <div class="ch-summary">用大黄蜂趋利避害的本能、鹿的捕食者回避、猎豹只捕小猎物的策略，论证投资的第一原则不是「买什么」，而是「不买什么」。通过I类错误和II类错误的数学推演，证明避免致命错误远比不错过机会重要。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">假设现在是2017年底，你被铺天盖地的特斯拉新闻刷屏——粉丝狂热，CEO魅力四射，产品看起来重新定义了汽车。你心动了。但普拉萨德会告诉你一个冰冷的事实：2017年特斯拉净债务约70亿美元，经营亏损16亿美元，每年烧掉41亿美元现金。在纳兰达，如果有人提议投资这种企业，“可能会被解雇”。是的，你会错过接下来三年十倍的涨幅——但作者平静地告诉你，他认了。因为每一个特斯拉和艾彻汽车（14年70倍）的背后，有成百上千个转型故事和未经验证的商业模式，悄无声息地扫进了历史的垃圾堆。<br><br>这就是全书最重要的一章要讲透的道理：卓越的投资者首先是卓越的拒绝者。作者用一个精巧的数学模型开场：假设一家投资机构的成功意味着在随机分布的“好投资”（25%）中找到足够多的标的。当你把I类错误率（投资了一家坏企业）从20%降到10%，成功率从57%跳升到73%。同等幅度降低II类错误率（错过一家好企业），成功率只从57%升到60%。结论残酷而清晰：避免投错比不错过机会重要五倍。<br><br>自然界早就参透了这个道理。作者带你走进大黄蜂的世界——伦敦玛丽女王大学的科学家搭建了一座人造花园，里面藏着机械蟹蛛。大黄蜂一旦被蟹蛛“捕获”过（几秒钟后被释放），就开始疯狂犯II类错误：它们甚至避开根本没有蟹蛛的花朵，宁可挨饿也要保命。这个物种繁衍了三千万年，靠的不是聪明，而是偏执。鹿在河边饮水时高度警觉；雄鹿用分阶段升级的仪式——吼叫、并排行走、角力——来避免致命的正面冲突，只有5%的雄性会在繁殖季留下永久伤痕。猎豹有每小时110公里的速度，却只捕食兔子和幼羚，绝不对成年水牛下手——一次骨折就等于饿死。<br><br>作者自己的伤疤让这些理论变得真实。他在华平投资时，被一位“魅力四射、口才出众”的企业家打动，投入了5000万美元。外部尽调给了“清白证明”，但内部有人私下警告过。他忽略了。公司赔光了每一分钱。从那天起，纳兰达的投资流程里多了一条铁律：“一次骗子，终身不碰。”<br>六大禁区由此确立：骗子企业、困境反转、高杠杆、并购成瘾、快速变化行业、利益不一致的所有者。<br><br>作者承认这有代价。特斯拉三年十倍，艾彻汽车十四年七十倍——他都错过了。但他说：我们不会改变。在你咒骂他顽固之前，想想拜耳收购孟山都的630亿美元：剥离核心业务（150亿+欧元机会成本）、制药销售损失（100亿欧元）、作物科学价值蒸发（150-250亿）、错过新冠疫苗（500-750亿）。总成本：900-1000亿欧元。一次I类错误，代价可以买下十个特斯拉。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">大黄蜂很快就开始犯更多的二类错误：它们甚至会避开那些根本没有蟹蛛的花朵，从而降低了觅食效率。在野外，这种“宁可挨饿也要规避危险”的本能，想必是该物种能历经数百万年依然繁衍兴旺的重要原因。</div><div class="q-meta">—— 第1章，大黄蜂实验——宁可饿死也要避开风险</div></blockquote>
+<blockquote><div class="q-text">我们规避的风险清单很长，这是我们投资策略的核心要素。我们不投资由骗子经营的企业，厌恶困境反转的公司，尽可能远离高杠杆企业，拒绝与沉迷并购的公司打交道，搞不懂快速变化的行业，也不会与利益不一致的所有者为伍。</div><div class="q-meta">—— 第1章，纳兰达六大禁区</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-2">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">2</div>
+    <div class="ch-info"><div class="ch-h3">只需要一个筛选标准就能连带筛选出所有优质属性——就像驯化银狐只选「温顺」一样</div>
+    <div class="ch-summary">西伯利亚银狐驯化实验证明：仅凭「温顺性」一个特征进行筛选，能在数代内连带改变毛色、耳形、尾巴等数十种性状。投资同理：仅用ROCE&gt;20%一个指标筛选，就能连带获得优秀管理、竞争优势、资本配置能力。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">1963年4月，西伯利亚的严寒中，柳德米拉·特鲁特走近一个笼舍，然后呆住了。一只名叫“安伯”的第四代银狐幼崽，正在对她摇尾巴。在那一刻之前，人类历史上从未有人见过银狐对人摇尾巴。柳德米拉五年前被德米特里·别利亚耶夫招募时，就被告知这个实验可能葬送她的科研生涯——别利亚耶夫自己的亲兄弟就因为研究遗传学被处决。但他们还是做了：从一个简单得近乎荒谬的筛选标准开始——只选“最温顺的”狐狸繁殖下一代。<br><br>结果颠覆了生物学教科书。到了第六代，1.8%的幼崽达到“精英级”温顺标准；第二十代，35%；第三十五代，超过70%。但最惊人的不是温顺性本身，而是随之而来的连带变化：花斑皮毛、耷拉耳朵、卷曲尾巴、缩短的头骨、改变了的繁殖周期（一年发情两次）。达尔文在一个半世纪前就预言过这种现象——“生长相关性的神秘法则”：你只选择了一个特征，却改变了整个生物体。<br><br>普拉萨德把这个原理翻译成投资语言：找你的“温顺性”——那一个不可能被伪造、又能连带筛选出所有优质属性的单一指标。对纳兰达来说，这个指标是ROCE（已动用资本回报率）= EBIT/(净营运资本+净固定资产)，门槛是过去五到十年持续大于20%。为什么是ROCE？因为高ROCE几乎必然意味着——强竞争优势（否则竞争者会拉低回报）、优秀管理层（否则资本会被浪费）、高效的资本配置（否则回报率会被稀释）。<br><br>一组数据说明一切：好市多以3%的营业利润率实现22%的ROCE，蒂芙尼以19%的利润率只实现16%的ROCE。因为好市多的库存31天就周转一次，蒂芙尼需要521天——一年半！ROCE揭示了利润表和资产负债表的互动，而上百年的商业历史证明，这种互动比任何单一指标都更诚实。纳兰达投资组合中30家企业的ROCE中位数约42%。<br><br>但作者没有把ROCE神化。它只是第一道筛子，把800家企业砍到150家，最终砍到75-80家。后续还有三层验证——稳健性（第3章）、趋同模板（第6章）、信号审计（第7章）。ROCE的作用是：让纳兰达永远不会在低质量企业上浪费时间，就像别利亚耶夫永远不会在一只攻击人的狐狸身上浪费时间一样。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">倘若人类持续进行选择，不断强化某种特性，那么由于生长相关性的神秘法则，他几乎必然会在不经意间改变生物结构的其他部分。</div><div class="q-meta">—— 第2章，引自达尔文《物种起源》第一章</div></blockquote>
+<blockquote><div class="q-text">难以置信，不可思议——余烬正在摇尾巴。</div><div class="q-meta">—— 第2章，柳德米拉发现第四代银狐安伯摇尾巴的时刻</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-3">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">3</div>
+    <div class="ch-info"><div class="ch-h3">企业需要像生物体一样的多层次稳健性——稳健性越强，进化能力越强</div>
+    <div class="ch-summary">从遗传密码的冗余设计（64种密码子对应20种氨基酸）到蛋白质的热力学稳定，生物界通过多层稳健性实现了「改变中的不变」。企业也需要客户分散、零负债、高壁垒等多层稳健性，才能在危机中存活并进化。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">麦肯锡咨询公司成立于1926年。在接下来的近一个世纪里，它经历了大萧条、二战、冷战、石油危机、全球金融危机、新冠疫情——外加内部的权力斗争、丑闻、合伙制改革。它换了无数任全球管理合伙人，在地理、行业、服务线三个维度大幅扩张，从一个芝加哥的小事务所变成横跨67个国家的巨人。但它从来没有偏离过一件事：解决最棘手的企业问题。这就是普拉萨德所说的“改变中的不变”——而他认为，这是判断一家企业是否值得永远持有的最核心标准。<br><br>这一章的关键词是“稳健性”。作者用三个生物学层次来理解它。遗传密码层：64种密码子只对应20种氨基酸——六十四选二十，大量冗余意味着单个碱基突变大概率什么都不改变，这是生命最基本的错误容忍机制。蛋白质层：84%的氨基酸改变不影响蛋白质功能；鲸鱼肌红蛋白与蛤蜊血红蛋白只有18%的氨基酸相同，三维结构却几乎完美重叠——到达同一个终点有无数条路径。生物体层：两种海胆在约500万年前分化，发育路径截然不同，成年形态却几乎一模一样。这就是木村资生的“中性理论”，大多数基因变化是中性的，但这些“无害的改变”正是未来创新的原材料。<br><br>翻译成投资：企业也需要多层稳健性——客户分散、零负债或超额现金、高竞争壁垒、供应商分散、稳定管理团队、行业变化缓慢。七个要素缺一不可。为什么？因为只有当你不被每一次外部冲击击垮时，你才有余裕去承担“审慎风险”——那些规模小、可衡量、有上限下行空间的小型实验。沃尔玛的创始人山姆·沃尔顿直到44岁才开出第一家门店，15年后才做第一笔并购（规模仅为自己的十分之一），国际拓展从墨西哥的合资企业开始。Page Industries每年小心翼翼地推出一个新品类——2008年男士内衣，2009年女装，2011年儿童系列——儿童系列失败了，但因为只占业务的一小部分，ROCE仍然高达59%。他们拍拍身上的灰，2015年重新规划，最终成功。<br><br>反面教材：玩具反斗城。2005年被KKR、贝恩资本和沃那多以66亿美元杠杆收购——股权仅13亿美元，借款53亿美元，而且债务全转嫁给公司！到2007年，97%的营业利润用来付利息，无法投资一分钱创新。2017年申请破产。一个曾经让一代人流泪的童年记忆，死于零稳健性。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">我希望我们效仿生物界的韧性法则：在动态外部环境中生存繁荣，抵御内部战略与组织动荡，并通过审慎冒险实现进化。</div><div class="q-meta">—— 第3章，作者对稳健性投资理念的总结</div></blockquote>
+<blockquote><div class="q-text">稳健性越强，进化能力就越强。</div><div class="q-meta">—— 第3章，全书核心洞见之一</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-4">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">4</div>
+    <div class="ch-info"><div class="ch-h3">忽略股价波动的直接原因，只关注企业成功的终极原因——不要对近因产生巴甫洛夫式反应</div>
+    <div class="ch-summary">进化生物学区分「近因」（如何发生）与「终极原因」（为何存在）。投资者却不断对宏观经济、市场情绪、公司新闻产生条件反射。纳兰达的原则：分析单位永远是「公司本身」，绝不考虑宏观或市场。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">1997年10月27日，亚洲金融危机的恐慌席卷全球。道琼斯指数单日暴跌554点（7.2%），纽约证券交易所首次触发熔断暂停交易。沃尔玛当日下跌6%，联合利华下跌8%，帝亚吉欧下跌7%。所有人都在尖叫“天塌了”。但让我们把时钟快进六个月：沃尔玛上涨57%，帝亚吉欧上涨50%，联合利华上涨40%。那些在10月27日因为“宏观灾难”而割肉的投资者，完美地卖在了最低点。<br><br>普拉萨德用这个故事引出了一个贯穿全书的思维工具：进化生物学家恩斯特·迈尔在1961年提出的“近因与终极原因”二元论。莺鸟为什么在秋天迁徙？近因是日照变短和气温下降；终极原因是数百万年自然选择——不迁徙的祖先全部饿死了。换句话说，近因告诉你“怎样发生的”，终极原因告诉你“为什么存在”。几乎所有投资错误都源于把近因当成终极原因。<br><br>经济学家的预测记录是这个问题的最佳注脚：国际货币基金组织的研究显示，过去150次经济衰退中，经济学家有148次未能预测到。衰退前一年的共识预测是GDP增长3%，实际却是萎缩2.8%。华尔街策略师自2000年以来从未预测过来年股市会下跌——但实际有六年是下跌的，预测与实际偏差达12.9个百分点。如果连全球最聪明的人都在系统性地预测失败，你凭什么觉得自己能预测？所以纳兰达的铁律是：分析单位永远是“公司本身”，绝不以宏观经济、市场情绪或主题叙事为决策依据。<br><br>作者用自己的真实战绩证明这不是纸上谈兵。2020年3月，新冠疫情引爆全球恐慌，印度市场暴跌23%。在这个月里，纳兰达的投资额超过了前四年的总和12%，全年总投资额超过2007-2019年13年累计投资额的三分之一。同期外国组合投资者从印度股市撤出87亿美元。“头条骚扰”是作者的秘密武器——2008年危机最深重时，《经济时报》的头条充满末日论调，但没有一篇报道提到“WNS又处理完一份抵押贷款申请”或“佩奇工业今日新增两家零售商”。而正是这些从不上头条的日常运营，构成了优质企业的终极原因。2008年10月7日，雷曼兄弟破产三周后，纳兰达以每股455卢比买入Page Industries 8%的股权——比市价高出23%。买入第二天就产生账面浮亏，六个月后才回到买入价。到2022年7月，股价达到48,873卢比——买入价的107倍。同期孟买SENSEX指数仅上涨5.5倍。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">以我所拥有的这种中等能力，我竟然在某些重要问题上对科学家的信仰产生了相当大的影响，这真是令人惊讶。</div><div class="q-meta">—— 第4章引言，达尔文自传最后一句</div></blockquote>
+<blockquote><div class="q-text">正确的投资方法是，把相当大数额的钱投入到自己认为有所了解的企业中。</div><div class="q-meta">—— 第4章，凯恩斯从「选美比赛」思维转向个股投资后的总结</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-5">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">5</div>
+    <div class="ch-info"><div class="ch-h3">投资是一门历史学科，不是预测学科——DCF是数学上自欺欺人的伪科学</div>
+    <div class="ch-summary">达尔文用深度时间和均变论理解地球历史，从不预测未来。投资者却沉迷于DCF预测——10个变量即使每个准确率90%，综合准确率仅35%。纳兰达只看十年以上的历史财务数据，往绩市盈率中位数14.9倍。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">达尔文在贝格尔号上的五年环球航行中，做了1383页地质学笔记，动物学笔记只有368页。地质学是什么？是解读地球的历史。动物学是什么？是描述生物的现在。这让普拉萨德得出了一个令整个华尔街不适的结论：投资是一门历史学科，不是预测学科。而投资界最流行的工具——DCF（贴现现金流分析）——在他看来是“数学上自欺欺人的伪科学”。<br><br>他的论证简洁得残酷：假设你对一家公司未来的预测只涉及10个变量，你对每个变量的预测准确率高达90%。那么综合准确率是多少？0.9的10次方——约35%。而实际DCF模型涉及的变量远超10个，单个变量的准确率也远不到90%。更不要说贴现率的选择——仅变动1个百分点，现值就变化11-13%。拿什么来选择贴现率？CAPM模型的Beta值？作者直接用了“荒谬”这个词。他进一步用企业电话会议的数据说明了整个行业的病态：沃尔玛的一次电话会议中，49个问题有28个聚焦未来；宝洁20个问题中14个关于未来；通用汽车33个问题中27个追问前景。所有人都在问“明年会怎样”，没有人问“过去十年我们做对了什么”。<br><br>所以纳兰达的做法出奇简单：不做任何财务预测。他们只整理企业过去十年甚至更久的财务数据，从四个维度评估：财务状况、战略轨迹、竞争地位、估值。买入估值只看往绩市盈率，中位数14.9倍——比市场均值（19-20倍）低了约25%。他们从不使用远期市盈率，因为“远期”本身就意味着预测。一个真实的投资案例是NRB轴承公司——一家由韦尔斯利学院人类学专业毕业的女性企业家领导的印度企业，占据印度滚针轴承市场65-70%的份额。纳兰达仅凭其十年以上的财务历史就做出了投资决定，从不问“明年市场份额会是多少”。自2013年持股至今。<br><br>第五章对“历史信号局限性”的诚实讨论让这套方法不至于变成教条。2000年诺基亚市值达到3250亿美元，历史表现完美——然后暴跌90%以上。依赖历史信号的投资者会血本无归。为什么？因为诺基亚处于快速变化的行业，而历史信号在快变行业中迅速失效。但纳兰达的选择很明确——避开快变行业就行了。历史是必要条件，不是充分条件：在慢变化行业中极其有效，在快变行业中不可依赖。正如达尔文用均变论理解地球的过去，投资者应满足于理解企业的过去——并接受有些未来你永远无法预测。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">人们竟不明白所有观察必须支持或反驳某种观点，方显其价值。</div><div class="q-meta">—— 第5章，达尔文1861年致亨利·福西特的信——强调理论框架对观察的指导作用</div></blockquote>
+<blockquote><div class="q-text">竟然没想到，真是蠢到家了。</div><div class="q-meta">—— 第5章，赫胥黎在读完《物种起源》后对自然选择理论的评价——如此简单却无人想到</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-6">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">6</div>
+    <div class="ch-info"><div class="ch-h3">我们不投资单个企业，我们投资的是反复出现的趋同商业模式——永远问“这个模式在别处成功过吗”</div>
+    <div class="ch-summary">加勒比四个岛屿的安乐蜥各自独立演化出六种相同的生态形态——趋同进化证明自然有规律。投资同理：只投在多个时空验证过的商业模式模板，拒绝独一无二的「天才故事」。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">加勒比海的四个岛屿——古巴、伊斯帕尼奥拉、牙买加、波多黎各——各自栖息着数十种安乐蜥。DNA分析揭示了一个令人震惊的事实：四个岛屿上的蜥蜴各自独立演化出了六种完全相同的“生态形态型”：树干型、树枝型、树冠巨型、草丛型、细枝型、河岸型。古巴的树干型蜥蜴与古巴的树枝型亲缘更近，而非伊斯帕尼奥拉岛的树干型——每一座岛都从头开始，却得出了完全相同的六种答案。这就是“趋同进化”：面对相似的环境压力，自然选择会反复产生相同的解决方案。<br><br>普拉萨德将趋同进化翻译成投资的第一原则：“我们不投资单个企业，我们投资的是趋同的商业模式模板。”<br>在做任何投资决策前，必须问一个问题——“这个模式在别的地方、别的时间也成功过吗？”<br>纳兰达投资Naukri.com（印度最大的招聘网站）的完整决策过程完美展示了这套方法。支持投资的正面趋同证据有两层：第一，黄页类业务的网络效应——行业第一几乎不可战胜；第二，全球七家领先招聘网站（澳大利亚的Seek、美国的Dice和CareerBuilder、中国的前程无忧等）都拥有30-40%以上的营业利润率。Naukri自身的营业利润率从2013年的49%升至2021年的55%。两个反事实检验：如果Naukri是行业第二或第三，不投；如果在互联网早期尚无概念验证，不投。<br><br>趋同原理同样能告诉你哪些行业绝对不要碰。MIT的研究显示，2000-2013年美国航空业累计亏损440亿美元，同期总收入1.4万亿美元——烧掉了3%的总收入。国际航空运输协会的数据更触目惊心：2000-2014年全球航空业连续15年未能覆盖资本成本。十大航空公司ROE中位数仅6.8%。2020年，从新加坡飞纽约有22家航空公司可选。趋同数据如此明确——这个行业就是财富焚化炉。<br><br>但趋同原理有边界。卡尼曼的“外部视角”与趋同概念本质相同：做决策前先找相似案例。卡尼曼自己编写教材时，团队预计需要2年，外部视角显示40%的团队根本无法完成，完成者需要7-10年——实际花了8年。趋同需要时间积累——在涂料、服装、发动机等老行业中高度有效，在VR、机器人、电动车等新兴行业中几乎无法应用。所以策略很清晰：不适用趋同验证的领域，直接避开。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">如果你需要一种复杂的植物，它大概率会像花朵；如果你需要一种苍蝇，能演化出的形态寥寥无几。</div><div class="q-meta">—— 第6章，西蒙·康威·莫里斯对趋同进化的总结——成功的形式是有限的</div></blockquote>
+<blockquote><div class="q-text">当苍白的统计信息与个人对具体案例的印象冲突时，统计信息总会被舍弃。在与内部视角的较量中，外部视角毫无胜算。</div><div class="q-meta">—— 第6章，卡尼曼论内部视角vs外部视角——投资者最大的认知偏差</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-7">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">7</div>
+    <div class="ch-info"><div class="ch-h3">只相信代价高昂的信号——过往业绩和传闻调研，永远不要相信管理层的嘴</div>
+    <div class="ch-summary">生物学中的累赘原理证明：只有代价高昂的信号才是诚实的（虹鳉的鲜艳颜色=被捕食风险）。投资界中，新闻稿、路演、盈利指引都是零成本信号；唯一可信的是十年业绩记录和数月传闻调研。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">2019年6月13日，Wirecard的CEO马库斯·布劳恩接受了彭博社的专访。他自信、直视记者、条理清晰、数据信手拈来。29位覆盖该公司的分析师中，23位给出“买入”评级。整整一年后的2020年6月23日，布劳恩因涉嫌刑事欺诈被捕。两天后，公司申请破产。<br><br>普拉萨德用这个令人毛骨悚然的案例引入第七章的核心问题：在投资中，如何判断一个信号的真假？1975年，以色列生物学家阿莫茨·扎哈维提出了一个被学界嘲笑了15年的理论——“累赘原理”：只有当信号本身对发出者构成高昂代价时，它才是诚实的。因为低质量的个体承担不起造假成本。<br><br>翻译到投资世界：管理层访谈、新闻稿、路演、盈利指引——这些信号的成本为零。布劳恩可以在彭博社摄影机前完美表演一小时，不付出一分钱代价。所以纳兰达完全忽略所有这些零成本信号。他们只认两种高成本信号：第一，十年以上的经营和财务业绩——造假需要维持十年的一致性，近乎不可能。第二，“传闻调研”——菲利普·费雪在1958年首创的方法：花数月与企业的经销商、竞争对手、前员工、供应商交流，从外围拼凑真相。这些调研的时间和关系成本极高，所以信号可靠。<br><br>作者用一个差点毁灭纳兰达的案例证明了传闻调研的价值。2008年，他们评估了一家市值约20亿美元的印度制造公司。管理层声称自己是“专业制造商”。但客户访谈揭示他们被归为“大宗商品供应商”。应收账款显示270天——管理层说这是“医疗行业惯例”，客户却说90天付款才是正常。前销售主管透露了一个致命信息：他负责100%的营收，但实际交付的销售额总是远低于公司公布的季度数据。纳兰达没有投资。此后该股市值暴跌98%。如果当时仅凭管理层访谈和财务报表做决策，1.5-2亿美元的损失足以让基金无法恢复。<br><br>作者还用两个正反对比案例强化了信号理论。安东尼·博尔顿是英国传奇基金经理，1979-2007年富达特殊情况基金年化回报19.5%，1000英镑投资变成14.7万英镑。但2010年他在中国推出4.6亿英镑的基金，三年亏损14%后退出。为什么？因为他把中国的信号当成了英国的信号——他用在英国验证过的高成本信号框架去解读中国企业的低成本信号，结果全盘踏错。这个案例的寓意不是“不要在中国投资”，而是“不要假设你的信号验证框架可以跨文化和跨制度迁移”。<br><br>相反，查理·芒格提供了一个正面教材。2015年Valeant制药市值约900亿美元，CEO迈克·皮尔逊在投资者会议上风度翩翩、数据完美。比尔·阿克曼的潘兴广场基金是最大股东之一，阿克曼写信恳请芒格与皮尔逊会面。芒格的回复简单而致命：拒绝会面。他的理由正是累赘原理——皮尔逊发出的所有信号都是零成本的。到2016年中期，Valeant市值蒸发90%，阿克曼亏损30亿美元。芒格不需要做传闻调研，他只需要判断信号成本——一个半小时的会议室表演值不了一分钱。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">没有证据表明这会影响估值倍数、提高股东回报或降低股价波动性。唯一显著影响是交易量增加。</div><div class="q-meta">—— 第7章，麦肯锡对上市公司发布盈利指引的研究结论——指引对股东无益，只让交易员赚钱</div></blockquote>
+<blockquote><div class="q-text">我从来没有遇见过一个管理者，能够实现他/她提交给我审批的预算。</div><div class="q-meta">—— 第7章，作者在30年董事会经验中的观察——预算从未实现过，盈利指引是彻头彻尾的伪信号</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-8">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">8</div>
+    <div class="ch-info"><div class="ch-h3">短期剧烈波动是噪音，长期停滞不变才是优质企业的本质——利用波动买入，而非卖出</div>
+    <div class="ch-summary">库滕发现进化速率与测量周期成反比：棕熊臼齿在8000年内变化剧烈，40万年内几乎不变。优质企业同理——欧莱雅13年间65条负面新闻，但核心业务毫发无损，股价仍涨4.5倍。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">芬兰古生物学家比约恩·库滕在1959年发表了一篇当时几乎无人注意的论文。他测量了更新世欧洲棕熊的臼齿化石，计算进化速率，发现了一个反直觉的规律：在8000年的时间尺度上测量，进化速率为13.8达尔文单位——看起来很快。但在40万年的时间尺度上测量，仅为0.41达尔文单位——几乎静止。进化在短期内看起来剧烈，长期内反而平静。这一现象与几乎所有投资者的直觉完全相反。<br><br>格兰特夫妇在加拉帕戈斯群岛的达芙妮主岛上观察达尔文地雀长达40年（1973-2012），为库滕的发现提供了现代验证。1977年的严重干旱导致雀喙在一年内增大5-6%，这是“脊椎动物种群中记录到的最高”自然选择强度。但在20-30年的长期观测中，雀喙大小的整体变化微乎其微。波动巨大，趋势极平。<br><br>普拉萨德从中提炼出“格兰特-库滕投资原则”（GKPI）：“当我们发现长期来看本质不会发生根本改变的优质企业时，我们应利用其业务不可避免的短期波动进行买入，而非卖出。”<br>2008年WNS股价从35美元暴跌至13美元时，纳兰达投资了4100万美元——三个因素叠加：大客户因次贷危机破产；可能失去一个重要客户；卢比升值。作者判定所有这些因素都是短期波动——WNS的终极竞争优势没有改变。到2022年3月，股价85.5美元，涨幅462%。2020年疫情期间，他们又以46.1美元加仓了9800万美元。<br><br>欧莱雅是GKPI最生动的案例。作者展示了2009-2021年间欧莱雅的65条负面新闻标题——“退出中国市场”“含汞检测”“董事长辞职”“丹麦宣布潜在危险物质”——任何一条都足以让普通投资者恐慌卖出。但把2009年和2020年的业务概况放在一起对比：销售额从175亿增至280亿欧元，四大部门不变，核心品牌不变，始终是“现金机器”。到2022年6月，股价329欧元——比2009年60欧元的买入价涨了4.5倍。<br><br>纳兰达的卖出记录是GKPI最好的注脚。自2007年以来，15年共卖出10家企业——平均每1.5年才卖一次。其中0次是因为治理标准下降，3次是因为资本配置严重错误，6次是因为企业遭受了不可挽回的损害。从没有一次是因为“估值过高”而卖出。一次都没有。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">我们的最大损失不过是初始投资金额，但股价的上涨空间却没有上限。</div><div class="q-meta">—— 第8章，作者解释为什么不因估值卖出——赔率不对称</div></blockquote>
+<blockquote><div class="q-text">回顾过去，我在2007年和2008年的恐慌中买入了那么多企业，只有一个原因：我把宏观和市场的“近因”从决策中完全剥离，只专注于企业成败的“终极原因”。</div><div class="q-meta">—— 第8章，作者总结2008年恐慌中大量买入的心理基础</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-9">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">9</div>
+    <div class="ch-info"><div class="ch-h3">商业世界的停滞是常态——卓越企业持续卓越，糟糕企业持续糟糕，何必频繁操作</div>
+    <div class="ch-summary">古尔德的间断平衡理论证明：物种形态长期停滞，偶有突变。财富500强40-45%的企业在60年间持续卓越，而97-99%的非卓越企业从未成功。利用极少数股价间断事件改变投资组合。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">1972年，两位年轻古生物学家——斯蒂芬·杰伊·古尔德和奈尔斯·埃尔德雷奇——发表了一篇颠覆性的论文。他们论证：达尔文错了。至少，达尔文认为进化是缓慢而持续的——这个观点是错的。化石记录中“缺失的过渡形态”之所以缺失，不是因为地质记录不完整，而是因为它们本来就不存在。物种的形态在数百万年的长期“停滞”之后，会在地质学尺度上的“瞬间”（数万年）发生突然变化，然后再次进入长期停滞。这就是“间断平衡”理论——快变是例外，停滞是常态。<br><br>普拉萨德将这一理论投射到商业世界，得出了三个令华尔街从业者坐立不安的推论。<br><br>第一，商业停滞是常态，为什么还要频繁操作？1955年《财富》500强中，72家公司（14%）连续60年跻身榜单；合计40-45%的企业在60年间持续卓越。反面数据同样震撼：1955年的1万家美国中型企业中，只有约300家进入了2015年的《财富》500强——“成功率”仅3%。97-99%的非卓越企业从未“成功”。<br><br>第二，股价波动不是业务间断——不要混淆两者。亚马逊IPO以来的股价走势是完美案例：1998年分析师预测400美元（因为一直在涨），泡沫破裂后另一位分析师写27页报告预测一年内现金耗尽（因为一直在跌）。两种错误都是把股价波动当成了业务质变。<br><br>第三，利用罕见的股价间断，创造新的“物种”（投资组合）。纳兰达在13年间仅三次大幅度调整投资组合：2008-2009年全球金融危机（投资1.82亿美元）、2011年欧债危机（2.64亿美元）、2020年新冠疫情（4.05亿美元）。在0.5%的工作日投入了16%的资本——17天内买入2.88亿美元，超过14年中12个整年的投资额。买入的8家企业折扣幅度为历史高点的29%-45%。信实电力是第九个完美反例：2008年1月IPO时发电容量不足1000兆瓦，估值却高达350亿美元，IPO超额认购72倍。到2021年底，市值仅剩6亿美元——跌幅95%。市场在最兴奋的时候给了它最高的估值，但业务停滞的自然法则最终碾压了一切炒作。“这次不一样”是作者禁止那烂陀说的三字经——因为商业史反复证明，它从来都一样。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">冰箱里没有甜食，你就不会吃甜食。因此，我们办公室的“冰箱”里从来没有非优质企业的名字。</div><div class="q-meta">—— 第9章，作者用行为设计的隐喻解释为何不在讨论范围内放置劣质企业</div></blockquote>
+<blockquote><div class="q-text">大多数投资者的失败，不在于采用了错误模型，而在于未能持续坚持一个好模型。</div><div class="q-meta">—— 第9章，全书最经典的自我诊断——问题不在策略，在于执行纪律</div></blockquote>
+  </div></div>
+</div>
+<div class="ch-card" id="ch-10">
+  <div class="ch-header" onclick="this.parentElement.classList.toggle('expanded')">
+    <div class="ch-num">10</div>
+    <div class="ch-info"><div class="ch-h3">复利最大的秘密不是它有多强大，而是它在很长一段时间里看起来什么都没发生——所以别卖</div>
+    <div class="ch-summary">达尔文用大象繁殖演示复利：一对大象500年后后代达1500万头。澳大利亚24只兔子55年后达3.5亿只——前35年「什么都没发生」。Havell 90%的收益来自8.5年中仅1.3%的交易日。</div></div>
+    <div class="ch-arrow">▶</div>
+  </div>
+  <div class="ch-body"><div class="ch-narrative">1859年的平安夜，托马斯·奥斯汀在澳大利亚的庄园里放生了24只欧洲兔子。他想念英国的狩猎传统。第5年，兔子数量108只。第10年，482只。第20年，9,700只。第35年，90万只——在800万平方公里的广袤土地上，90万只兔子几乎看不见。第45年，175万只。第55年，3.5亿只。第66年，100亿只。<br><br>普拉萨德用这个骇人的增长曲线揭示了投资中最被低估的真理：“复利更大的奥秘不在于它能催生庞大的数字，而在于它在很长一段时间里都“默默无闻”。”<br>前35年——超过整整一代人的时间——“什么都没发生”。如果你在第35年因为“看不到效果”而放弃了，你将错过接下来31年的10000倍增长。这正是大多数投资者对待他们最好的持仓的方式——因为“股价横盘了三年”而卖出。<br><br>达尔文本人以他“不擅数学”的谦逊，却比任何人都更早理解了复利的本质力量。在《物种起源》中，他以大象为例做了推演：一对大象（最低繁殖率，30岁开始繁殖到90岁，终生仅产3对），500年后后代存活数量将达1500万头。<br><br>贝森宾德对1926-2019年美国26,000只股票的研究为复利提供了终极实证。约60%的公司摧毁价值。约40%创造价值。前1%的262家公司贡献了74%的财富。仅30家公司贡献了近三分之一。更关键的是：持有时间更长的企业创造了不成比例的巨大财富——前10%持有年限中位数为25年，前1%为47年，前30家为59年。时间越长，复利的力量越大。<br><br>作者用两个“关键交易日”分析让“永不卖出”的逻辑变得不可辩驳。纳兰达持有Havell 8.5年（2724个交易日），总收益1270%，但90%的收益来自仅35个交易日（1.3%）。持有Page 13.7年，90%收益来自58个交易日（1.6%）。如果你在那1-2%的日子里恰好不在场——因为你听了某个“专家”的话做了波段操作——你就完全错过了这笔投资的90%回报。你无法预测那1%的日期。所以唯一的解就是：永远在场。</div>
+  <div class="ch-excerpts"><blockquote><div class="q-text">复利更大的奥秘不在于它能催生庞大的数字，而在于它在很长一段时间里都默默无闻。</div><div class="q-meta">—— 第10章，全书最具洞察力的金句——解释了为什么绝大多数人在黎明前放弃</div></blockquote>
+<blockquote><div class="q-text">戴维斯的失误对他财富积累的阻碍，就像一只小虫子对水牛的骚扰般微不足道。</div><div class="q-meta">—— 第10章，约翰·罗思柴尔德评价谢尔比·戴维斯——少数大赢家使成百次失误变得无关紧要</div></blockquote>
+  </div></div>
+</div>
+</div>
+<h2>精选金句</h2>
+<div class="quote-inline">
+<div class="q-note">这句话同样适用于投资世界：最让人惊讶的不是好公司多难找，而是一旦找到，最好的策略是几乎什么都不做。</div>
+<div class="q-text">"毫无疑问，我一生中从未见过比这更让我惊讶的事情。"</div>
+<div class="q-meta">—— 第1章，大黄蜂实验——作者引用伦敦玛丽女王大学科学家对大黄蜂学习能力的评价</div>
+</div>
+<div class="quote-inline featured">
+<div class="q-note">全书最浓缩的方法论精华——不要试图分析企业的二十个维度，只找那一个不能被伪造的指标。</div>
+<div class="q-text">"择其一，而得其众。"</div>
+<div class="q-meta">—— 第2章，作者对银狐驯化实验的总结</div>
+</div>
+<div class="quote-inline featured">
+<div class="q-note">环境设计胜过意志力——最好的风险控制不是“抵制诱惑”，而是根本不让自己看到诱惑。</div>
+<div class="q-text">"冰箱里没有甜食，你就不会吃甜食。因此，我们办公室的“冰箱”里从来没有非优质企业的名字。"</div>
+<div class="q-meta">—— 第9章，作者解释为什么不把劣质企业列入讨论范围</div>
+</div>
+<div class="quote-inline featured">
+<div class="q-note">全书最后的收口——与其说这是一本投资书，不如说是一本关于“如何优雅地承认自己什么都不知道”的书。</div>
+<div class="q-text">"如果我们的表现超越市场预期且长期持续存活，那不会是因为我们知道的足够多；恰恰相反，这归功于我们充分认识到自己的无知。"</div>
+<div class="q-meta">—— 结论，作者总结</div>
+</div>
+<div class="quote-inline">
+<div class="q-note">所有人都在追求更复杂的模型、更快的消息、更聪明的策略——蜜蜂用三亿年证明：简单的流程胜过一切聪明。</div>
+<div class="q-text">"我们永远在努力成为蜜蜂——虽然明知永远无法真正成为它们。"</div>
+<div class="q-meta">—— 结论，作者用蜜蜂类比结束全书</div>
+</div>
+<div class="quote-inline">
+<div class="q-note">八个字，却是绝大多数投资者一生都不愿接受的真相。接受了它，你80%的焦虑会消失。</div>
+<div class="q-text">"市场上好的投资机会少之又少。"</div>
+<div class="q-meta">—— 第1章，全书反复出现的核心基石</div>
+</div>
+<div class="quote-inline">
+<div class="q-note">对DCF崇拜的终极反驳——你以为你在预测未来，其实你只是在把自己的偏见投射到一串数字上。</div>
+<div class="q-text">"历史不是向导，历史是全部。"</div>
+<div class="q-meta">—— 第5章，作者阐述为什么不做DCF预测</div>
+</div>
+<div class="quote-inline">
+<div class="q-note">连写这本书的人都会犯这个错误——「永不卖出」是投资中最简单也最难遵守的原则。</div>
+<div class="q-text">"我做过的最愚蠢的决定，就是在不到一年时间里卖出了Shree Cement，给基金造成了4亿美元的损失。"</div>
+<div class="q-meta">—— 第10章，作者的自我揭露</div>
+</div>
+</section>
+<section class="panel" id="judge">
+<h2>可靠性裁决</h2>
+<div class="verdict-bar">作者普拉克·普拉萨德2007年创办纳兰达资本，管理超50亿美元，15年真实业绩可查。书中每一条投资原则都有数学推演、历史数据和一手案例支撑，进化论类比严谨而非牵强。风险提示：全书基于印度市场经验，且集中持仓策略具有高波动性。</div>
+<h2>论证结构</h2>
+<p style="font-size:.9rem;color:var(--ink-soft);line-height:1.8">归纳型论证：从40亿年进化史中提炼出生物应对不确定性的通用策略，逐章将其映射到投资决策的各个环节——风险规避、质量筛选、买入时机、持有期限。全书核心论证链：因为(1)自然界证明避免致命错误比抓住机会重要→所以先学会不买；(2)进化用单一特征连带筛选出整体适应性→所以用ROCE一个指标初筛；(3)稳健性越强的系统进化能力越强→所以要求企业有多层次稳健性；(4)生物只响应终极原因而非近因→所以忽略宏观和股价波动；(5)进化没有预测只有历史解读→所以不做DCF；(6)趋同进化证明成功模式会重现→所以只投有历史模板的商业模式；(7)只有高成本信号才是诚实的→所以只信业绩和传闻调研；(8)短期波动在长期中微乎其微→所以利用波动买入而非卖出；(9)自然界长期停滞是常态→所以操作越少越好；(10)1%的优势经复利放大能改变整个系统→所以永不卖出。</p>
+<h3>论证链阶梯</h3>
+<ol style="font-size:.88rem;color:var(--ink-soft);padding-left:1.5rem;line-height:2.2">
+<li>自然界将避害置于趋利之上</li>
+<li>单一特征可连带筛选整体质量</li>
+<li>多层次稳健性是进化的前提</li>
+<li>生物只响应终极原因非近因</li>
+<li>进化没有预测只有历史解读</li>
+<li>成功模式在相似环境中反复出现</li>
+<li>只有代价高昂的信号才诚实</li>
+<li>短期变化大长期几乎不变</li>
+<li>长期停滞是常态突变才例外</li>
+<li>微小优势经复利放大改变一切</li>
+</ol>
+<h3>隐含假设</h3>
+<ul style="font-size:.85rem;color:var(--muted);padding-left:1.2rem;line-height:2">
+<li>印度市场的过去20年恰好处于结构性增长期——如果宏观环境长期恶化，策略的有效性可能打折</li>
+<li>进化论的类比可以跨领域迁移到投资，但两者的时间尺度和因果机制本质不同</li>
+<li>高ROCE天然等于高质量企业——但ROCE可以被会计手段操纵（如通过资产减值虚增）</li>
+<li>人类投资者的情绪和行为偏差不会在集体层面改变市场效率——但「恐慌买入」策略依赖市场持续定价错误</li>
+<li>过去验证的商业模式未来依然成立——但新技术可能颠覆看似稳固的商业模式</li>
+</ul>
+<h2>内在张力</h2>
+<div class="tension-item"><div class="t-a">A: 相信长期持有是创造财富的唯一途径（主张“永不因估值卖出”）</div>
+<div class="t-b">B: 承认自己曾在Shree Cement上因估值卖出，造成4亿美元的机会损失——这恰恰证明「永不卖出」是一个需要极大克制才能坚持的原则</div>
+<div class="t-note">作者自我揭露了这一矛盾：他知道不该卖，但还是卖了，至今后悔。这揭示了一个更深层的张力——理性上认同「永不卖出」的数学逻辑，但人性中的「锁定利润」冲动强大到连作者都无法完全驾驭。</div></div>
+<div class="tension-item"><div class="t-a">A: 投资决策完全依赖历史数据，不做任何预测（“不做DCF，不做盈利预测”）</div>
+<div class="t-b">B: 投资本质上是对未来现金流的索取权——完全不看未来在逻辑上存在悖论</div>
+<div class="t-note">作者用「深度时间」概念缝合这一矛盾：声称历史越长的企业越可预测，但并未解释「过去好=未来好」这一隐含假设何时会失效。诺基亚和通用电气的案例本身就构成了对这一缝合的反驳。</div></div>
+<div class="tension-item"><div class="t-a">A: 主张“避开快速变化的行业”（因为缺乏趋同模板）</div>
+<div class="t-b">B: 承认亚马逊打破了所有商业规则，巴菲特后悔没投资——说明最优策略可能恰恰存在于「例外」中</div>
+<div class="t-note">Ara-3大肠杆菌和亚马逊的共同点：都做到了看似不可能的事。作者回应：接受错过例外是避免更多失败的代价——但这种回应回避了一个问题：有没有办法既不错过例外又不遭受大量失败？全书没有回答。</div></div>
+<h2>批判四区</h2>
+<div class="crit-quad">
+<div class="crit-box"><h4>盲点</h4><ul><li>作者几乎完全无视行为金融学的文献——卡尼曼和特沃斯基的研究只在第6章被简略提及，但前景理论、损失厌恶、过度自信等核心发现与本书多处论证高度相关，未被系统整合</li><li>全书隐含假设「印度经济将持续增长」——如果印度陷入日本式的30年停滞，永久持有策略将产生灾难性结果</li><li>对ROCE的依赖未讨论会计操纵风险——印度市场的财务造假问题比美国更严重，仅依赖一个会计指标筛选企业是危险的</li><li>作者从未讨论其策略的容量限制——管理50亿美元可以只选75-80家企业，但管理5000亿美元的基金无法复制这一策略</li></ul></div>
+<div class="crit-box"><h4>时代局限</h4><ul><li>本书的数据和案例截至2022年——疫情后全球利率环境剧变，零利率时代的「永久持有」在5%利率环境下可能面临不同挑战</li><li>印度市场2007-2022年处于人口红利+经济增长的黄金期，结构性alpha可能掩盖了策略在不利宏观环境下的真实表现</li><li>被动投资在2009年以来增长了4倍以上（2018年达6.6万亿美元），市场结构已与书中多数案例时期不同——当所有人都知道ROCE&gt;20%是好指标时，其超额收益可能已被定价</li></ul></div>
+<div class="crit-box"><h4>未证假设</h4><ul><li>进化论与投资之间存在可迁移的深层类比关系——这本身是一个未经检验的假设；相似不等于因果同构</li><li>历史数据可以在统计学上预测未来——这是所有量化策略的共同假设，但在非线性系统中（如金融市场）不必然成立</li><li>管理层在“传闻调研”中的诚实度高于在公开场合——利益冲突和样本偏差可能使“传闻调研”同样不可靠</li><li>集中持仓不放任组合风险上升——15年零杠杆+集中投资没有遇到极端尾部事件的检验</li></ul></div>
+<div class="crit-box"><h4>最强质疑</h4><p style="font-size:.84rem;color:var(--ink-soft)">本书的核心策略是一个自我实现的叙事：它恰好诞生于印度20年结构性牛市的起点，享受了估值扩张+盈利增长的双击。如果一个人在1990年的日本、2000年的美国、或2010年的中国（即将进入长期低迷）使用同样的策略，结果可能是30年的零回报。作者从未做过跨市场、跨周期的策略压力测试，而是把一次幸运的生存偏差包装成了一套「经过进化论验证」的普适真理。</p></div>
+</div>
+</section>
+<section class="panel" id="action">
+<h2>行动路线图</h2>
+<div class="action-card"><div class="ac-step">第1步</div>
+<div class="ac-label">列出你的「绝对不投」清单</div>
+<div class="ac-explain">在你开始寻找投资机会之前，先把那些你永远不会碰的领域写下来。这个清单应该包括：你不了解的行业、你见过管理层说谎的公司、依赖高杠杆的商业模式、技术变化太快的领域。清单越具体越好——不是“不投差公司”，而是“不投创始人有过性侵丑闻的公司”“不投债务超过EBITDA三倍的公司”。这个清单是你投资体系的防火墙，它存在的意义不是帮你找到好公司，而是保护你不被坏公司诱惑。</div>
+<div class="ac-detail">具体做法：拿一张纸，左边写下“我这辈子绝不会投资的10种情况”，右边写下每条对应的惨烈案例——你自己的失败经历最好，找不到就用本书的案例（拜耳收购孟山都的900亿教训、作者在华平的5000万骗局）。把这个清单贴在显示器旁边。每次打开交易软件前，先看一遍清单——你不是在寻找机会，而是在对照防火墙。今晚写下初稿，本周内找到每条对应案例。可见产物：一张贴在你显示器旁的A4纸。</div></div>
+<div class="action-card"><div class="ac-step">第2步</div>
+<div class="ac-label">用一个“不可能造假”的指标初筛</div>
+<div class="ac-explain">找到你的“ROCE”——一个能单指标打包筛选出综合质量的硬标准。在投资中是ROCE&gt;20%且持续10年；在职业选择中可能是“直属上司过去5年培养了3个以上升职的下属”；在健康决策中可能是“体脂率”而非“体重”。关键是这个指标无法被短期伪造——它需要时间来显现。有了这个筛子后，用它排除90%的选项，不再纠结。</div>
+<div class="ac-detail">对你的投资组合做一次体检：拿出所有持仓，计算每一只股票过去10年的ROCE。把ROCE低于20%或波动剧烈的标红。不意味着立刻卖出（违反本书原则），但意味着不再追加投入，新资金只流向ROCE持续&gt;20%的企业。如果你不投个股，就找基金的十年夏普比率或经理人的十年从业记录——用十年，不是三年，不是五年。今晚检查你的第一只持仓，本周完成全部检查。可见产物：一张标注了ROCE和“是否追加”的持仓清单。</div></div>
+<div class="action-card"><div class="ac-step">第3步</div>
+<div class="ac-label">对每一笔潜在投资做“外部视角”强制检索</div>
+<div class="ac-explain">每当你被一个投资故事打动时，强制暂停，花30分钟搜索“这个模式在别的地方、别的时间发生过吗？结果是什么？”注意：不要搜索“支持这个故事”的证据（你会找到的，互联网什么都有），搜索“类似的情况通常怎么结束”。如果找不到至少两个独立案例，默认放弃。这不是保守，是统计——你和你朋友在饭桌上的“我觉得”没有任何预测力。</div>
+<div class="ac-detail">下次有人向你推荐一支股票或一个项目时，打开一个空白文档，在里面只写“外部视角”——同样的商业模式在其他市场/其他时间段发生过吗？航空业在14个国家连续15年低于资本成本；消费品牌80-90%失败；主动基金75-90%跑输市场。这就是外部视角。如果一个机会的所有外部参照都是差劲的，但推荐人坚持说“这次不一样”，关上文档走人。今晚为你的下一笔计划投资做一次外部视角检索。可见产物：一份“外部参照表”，列出至少两个类似案例及其结果。</div></div>
+<div class="action-card"><div class="ac-step">第4步</div>
+<div class="ac-label">建立你的“恐慌买入”资金储备和触发机制</div>
+<div class="ac-explain">不要每天盯着市场。提前准备一笔「恐慌专用资金」（建议占总投资资金的15-20%），设一个简单的触发规则：当持有的优质企业股价从近期高点下跌30%以上时，自动启动研究——不是自动买入，是启动研究。然后做一件反人性的事：在市场最恐慌的时候（新闻全是坏消息、朋友都在割肉），冷静看你的研究笔记，如果结论是「企业的终极原因没变」，果断买入。</div>
+<div class="ac-detail">行动计划：首先确定你的“优质企业池”——不超过20个名字，你对每一家都做过ROCE筛选+多层次稳健性检查+趋同模板搜索。然后设一个价格提醒（非止损！），当其中任何一家从你心中的合理估值下跌30%时提醒你。最后确保“恐慌资金”是独立账户或独立存管，不与日常开支混合——因为恐慌来临时你会本能地想“万一要用钱呢”。今晚写下你的20家优质企业池和每家的30%下跌触发价。可见产物：一张20家企业的监控表，每家有触发价格和最大投资金额。</div></div>
+<div class="action-card"><div class="ac-step">第5步</div>
+<div class="ac-label">为每一笔持仓写“不卖备忘录”并封存</div>
+<div class="ac-explain">在买入任何一只股票的同时，写一页纸的“不卖备忘录”：我为什么相信这家企业值得永久持有？它的终极竞争优势是什么？在什么条件下我才会考虑卖出？（注意：这三个卖出条件是治理恶化、不可挽回的损害、严重资本配置错误——不要写“估值过高”或“达到了目标价”）。签上日期，把这份备忘录打印出来放进信封封存。每次想卖的时候，打开信封重读——你当时为什么买。如果当时写的理由现在依然成立，你就不该卖。</div>
+<div class="ac-detail">这个习惯最难的部分不是写，是执行——股价跌40%的时候你不会记得备忘录写了什么。所以物理封存很重要：打印出来，用胶水封口，写上“只能在持仓3年后打开”或“只能在考虑卖出时打开”。作者自己就因为没有执行自己的原则，在Shree Cement上过早卖出，损失了4亿美元。“我做过的最愚蠢的决定”——这是作者的原话。不要做大象推演中那个在第30年放弃的人——因为当时“什么都没发生”。今晚为你最大的三笔持仓各写一份“不卖备忘录”。可见产物：三封封好的信封，每封内含一份一页纸的备忘录。</div></div>
+<h2>决策规则</h2>
+<div class="rule-card"><div class="rw">当 <strong>创始人/CEO有品行不端的传闻（哪怕未经证实）</strong></div>
+<div class="rd">→ 立即排除该企业，不做进一步研究。一次骗子，终身不碰。</div>
+<div class="rb">因为：作者在华平投资时因忽略内部传闻投资了一个骗子企业家，损失5000万美元。声誉的修复成本&gt;任何可能的收益。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>企业ROCE在过去5-10年中任何一年低于20%</strong></div>
+<div class="rd">→ 不投资。ROCE=EBIT/(净营运资本+净固定资产)。只保留ROCE持续&gt;20%的企业。</div>
+<div class="rb">因为：择一得众——高ROCE连带筛选出强竞争优势、优秀管理、高效资本配置。投资组合ROCE中位数42%。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>企业负债率高或自由现金流为负</strong></div>
+<div class="rd">→ 排除。哪怕像特斯拉这样三年涨10倍的股票也不投。</div>
+<div class="rb">因为：高负债企业没有稳健性缓冲，一次危机就可能导致永久性资本损失。亚洲涂料零负债+2.2亿美元现金，在疫情中逆势给员工加薪。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>企业处于快速变化的行业（科技、时尚、新能源）</strong></div>
+<div class="rd">→ 排除。不因为「行业前景好」而投资。</div>
+<div class="rb">因为：趋同数据不足：快速变化行业缺乏长期历史模板。诺基亚2000年市值3250亿美元后暴跌90%+。80-90%新品牌失败。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>无法找到该商业模式在至少两个其他时空的成功案例</strong></div>
+<div class="rd">→ 不投资。必须找到趋同模板——这个模式在别的地方、别的时间也成功过。</div>
+<div class="rb">因为：趋同进化证明自然有规律——独特往往是「还没被证伪」的伪装。卡尼曼的外部视角：认真问「类似项目花了多久」，而不是自信「我们不一样」。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>面对管理层访谈、新闻稿、盈利指引</strong></div>
+<div class="rd">→ 完全忽略。将这些信息视为零成本信号，不作为任何决策依据。</div>
+<div class="rb">因为：累赘原理：低成本信号不诚实。Wirecard欺诈暴露前29位分析师中23位给买入评级。只有十年业绩记录和数月传闻调研是可信的。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>宏观经济出现恐慌（金融危机、疫情、战争等），但持有的优质企业基本面未变</strong></div>
+<div class="rd">→ 大举买入。目标：在0.5%的交易日投入16%的资本。</div>
+<div class="rb">因为：股价波动是近因，不是终极原因。格兰特-库滕投资原则：利用短期波动买入。2020年3月疫情中纳兰达单月投资超前四年总和12%。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>持有的优质企业股价已达到买入价的5倍、10倍甚至50倍</strong></div>
+<div class="rd">→ 不卖出。永远不因估值过高而卖出。</div>
+<div class="rb">因为：间断平衡：卓越企业会持续卓越。贝森宾德数据：前1%公司持有47年贡献74%财富。作者因估值卖出Shree Cement损失4亿美元。Havell 90%收益来自1.3%交易日。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>持有企业的CEO或管理层变更</strong></div>
+<div class="rd">→ 不自动卖出。观察新管理层3-5年是否偏离原有治理标准。</div>
+<div class="rb">因为：停滞是常态：企业文化和制度比个人更重要。15年仅因治理下降卖出0次——说明好企业的制度建设超越了个人。</div></div>
+<div class="rule-card"><div class="rw">当 <strong>在印度800家市值&gt;1.5亿美元的企业中筛选投资标的</strong></div>
+<div class="rd">→ 按六大禁区排除350家→ROCE筛选至150家→稳健性+趋同+信号验证至75-80家→等待股价间断事件→仅在这75-80家中买入。</div>
+<div class="rb">因为：蜜蜂算法：简单可重复的流程远胜复杂的优化。好投资极度稀缺——4400家美国上市公司中仅约1000家可投。</div></div>
+<h2>心智模型</h2>
+<div class="model-card"><div class="mm-name">I类/II类错误成本矩阵：做任何决策前，先分别计算“做错了”和“没做”的代价。如果做错的代价不可逆（死亡/破产），则默认不行动。</div>
+<div class="mm-ev">证据：大黄蜂宁可饿死也要避开可能有蜘蛛的花朵——3000万年繁衍证明策略有效；拜耳收购孟山都：做错的代价=900-1000亿欧元机会成本+核心业务受损</div>
+<div class="mm-boundary">边界：在创新和创业中不完全适用——创业者天然需要容忍高I类错误率；此模型适用于成熟资产管理</div>
+<div class="mm-apply">怎么用：下次有人向你推荐一个“不能错过”的投资机会时，先问自己：如果这笔投资归零，我的生活会受到什么影响？如果答案是“不可承受”，拒绝。</div></div>
+<div class="model-card"><div class="mm-name">择一得众筛选法：找一个“不可能伪装”的单一硬指标作为第一道筛子，相信生长相关性会帮你过滤出整体质量。</div>
+<div class="mm-ev">证据：银狐驯化：仅选温顺性→连带改变数十种性状，60年实验验证；ROCE&gt;20%筛选：投资组合30家企业ROCE中位数42%，全部为行业龙头</div>
+<div class="mm-boundary">边界：单一指标可能被操纵（如通过资产减值虚增ROCE）——需要后续多层次验证</div>
+<div class="mm-apply">怎么用：在你自己的领域找一个“不可能造假”的指标：健身看体脂率不看体重，招聘看过去5年的业绩记录不看面试表现。</div></div>
+<div class="model-card"><div class="mm-name">多层级压力测试：对企业施加多层压力情景——如果遇到金融危机/CEO离职/最大客户破产，企业能存活吗？每一层都通过才投。</div>
+<div class="mm-ev">证据：生物界：64种密码子→20种氨基酸（冗余），84%氨基酸改变不影响蛋白质功能；Page Industries：2008年金融危机中纳兰达买入，2020年疫情中市场份额66%→70%</div>
+<div class="mm-boundary">边界：过于严格的稳健性要求会排除所有成长型企业——适用于成熟企业投资，不适用于风险投资</div>
+<div class="mm-apply">怎么用：评估你最大的职业决策时，问“最坏情况是我能否承受的”而不是“最好情况有多好”。</div></div>
+<div class="model-card"><div class="mm-name">终极原因聚焦：每当想对一条新闻/数据做出反应时，强制问“这改变了我对这家公司长期盈利能力的判断吗？”——95%的答案是“不”。</div>
+<div class="mm-ev">证据：经济学家150次经济衰退预测错148次——预测宏观是徒劳的；2020年3月市场暴跌23%，纳兰达逆势买入——全年投资超13年累计的三分之一</div>
+<div class="mm-boundary">边界：在极端情况下（如战争/政变/永久性监管变化），终极原因可能真的变了——需要判断力</div>
+<div class="mm-apply">怎么用：每次看财经新闻想操作时，先关掉屏幕，拿出一张纸写下：这家公司今天的业务和昨天有什么实际变化？99%的时候你的纸上什么也写不出来。</div></div>
+<div class="model-card"><div class="mm-name">趋同模板验证法：做任何决策前，强制找到至少两个“别人已经在类似情境下成功/失败”的案例。如果找不到，默认不行动。</div>
+<div class="mm-ev">证据：安乐蜥在四个岛屿独立演化出六种相同生态形态；航空业全球10家巨头ROE中位数仅6.8%——趋同数据证明这是糟糕的行业</div>
+<div class="mm-boundary">边界：在全新领域（如AI）中模板不适用——不适用就避开，而非降低标准</div>
+<div class="mm-apply">怎么用：想换工作时，找到三个走了你想走的那条路的人，问他们五年后的真实感受——别只听HR和猎头的话。</div></div>
+<div class="model-card"><div class="mm-name">信号成本审计：收到任何信息时，先问“发送这条信息的人付出了什么代价？”如果代价为零（发个新闻稿、开个发布会、说几句好话），信息价值为零。</div>
+<div class="mm-ev">证据：Wirecard管理层在彭博社完美采访后一年被捕——零成本信号；传闻调研救纳兰达避开98%市值损失——高成本信号</div>
+<div class="mm-boundary">边界：在个人关系中不完全适用——亲友的真情表达虽“低成本”却有价值；此模型适用于商业和投资决策</div>
+<div class="mm-apply">怎么用：下次有人说服你买一支基金，问他要过去十年的逐月实盘净值记录——不是推荐时的回溯数据，而是实盘运行的记录。拿不出来的，信号价值为零。</div></div>
+<div class="model-card"><div class="mm-name">时间尺度缩放：始终用五年、十年、三十年的时间尺度看问题。在三十年的尺度下，今天的任何“大新闻”都会缩小到几乎看不见。</div>
+<div class="mm-ev">证据：库滕发现：棕熊臼齿在8000年尺度变化剧烈，40万年尺度几乎不变；贝森宾德数据：前1%公司持有47年——长期持有者捕获了绝大部分财富</div>
+<div class="mm-boundary">边界：如果你的投资期限本身就短（退休在即），此模型需调整——但在30岁可以用30年尺度</div>
+<div class="mm-apply">怎么用：把今天的全部持仓打印出来锁进抽屉，写上「2035年打开」——然后真的去做。</div></div>
+<div class="model-card"><div class="mm-name">蜜蜂式流程依赖：不要试图成为最聪明的投资者，试图成为最守纪律的投资者。建立一套“不用动脑”的简单流程，然后像蜜蜂一样重复执行。</div>
+<div class="mm-ev">证据：蜜蜂用“随机跟随+摇摆舞圈数”的极简算法实现近乎100%的最优巢穴选择；三步算法：规避风险→投卓越企业→永久持有——简单到可以写在一张餐巾纸上</div>
+<div class="mm-boundary">边界：流程在环境发生结构性变化时需要重新校准——如果股市的制度基础改变（如全面AI选股），流程也需要进化</div>
+<div class="mm-apply">怎么用：把你最重要的三个习惯写在一张卡片上，每天早上问自己：今天我做决策时有没有遵循这三个规则？不需要更多规则，只需要更严格的执行。</div></div>
+<h2>自检清单</h2>
+<div class="sc-item"><div class="sc-q">你过去一年中买入了多少次？每次买入前是否对照了“绝对不投”清单？</div>
+<div class="sc-f">→ 如果你发现过去一年买了超过5次，你可能在过度交易。如果你无法记起每次买入前对照清单的过程，你的防火墙已经失效了。</div></div>
+<div class="sc-item"><div class="sc-q">你现在持有的每一只股票，你能不看屏幕说出它过去十年的ROCE吗？</div>
+<div class="sc-f">→ 如果你任何一只持仓答不上来，说明你的买入决策没有经过“择一得众”筛选。把答不上来的股票标出来，不要再追加任何资金。</div></div>
+<div class="sc-item"><div class="sc-q">你上一次因为宏观经济新闻（加息、GDP、PMI）而改变投资决策是什么时候？</div>
+<div class="sc-f">→ 如果答案是“最近一个月”，你正在对身体做出巴甫洛夫式反应。关掉财经新闻App至少一个月——你不会错过任何重要信息。</div></div>
+<div class="sc-item"><div class="sc-q">你最近研究的一个新投资机会，你找到了几个独立的外部参照案例？</div>
+<div class="sc-f">→ 如果答案是“一个都没有”或“我只找了支持这个观点的信息”，你的决策是内部视角驱动的。在找到至少两个趋同模板之前暂停行动。</div></div>
+<div class="sc-item"><div class="sc-q">你是否曾经因为股价跌了30%而卖出？你是否曾经因为股价涨了50%而卖出？</div>
+<div class="sc-f">→ 如果任一答案是“是”，你正在违背格兰特-库滕投资原则。下次出现这种情况时，打开你的“不卖备忘录”重读。</div></div>
+<div class="sc-item"><div class="sc-q">你是否有“恐慌专用资金”是独立于日常开支的？上次市场恐慌时你做了什么？</div>
+<div class="sc-f">→ 如果恐慌资金和日常资金混在一起，你在真正恐慌来临时根本无法下手。立即开设独立账户。如果你上次恐慌中什么都没做（或更糟——割肉了），你需要提前设置自动研究流程。</div></div>
+</section>
+<section class="panel" id="extend">
+<h2>核心概念索引</h2>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">I类错误与II类错误</div>
+<div class="ic-analogy">I类错误（错误地行动）的代价远超II类错误（错误地不行动），因为致命行动不可逆，错过机会可以容忍。</div>
+<div class="ic-detail"><strong>立场：</strong>生物界和投资界都应极度偏袒避免I类错误<br><br><strong style="color:var(--accent)">常见误解：</strong>不等于“永远不投资”——而是把“不买”当作默认状态，只在异常有利时才行动</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">生长相关性（择一得众）</div>
+<div class="ic-analogy">达尔文发现不同性状之间存在神秘关联——只筛选一个特征就能连带改变其他特征。</div>
+<div class="ic-detail"><strong>立场：</strong>投资中只筛选ROCE&gt;20%一个指标，就能连带获得优秀管理层、强竞争优势、高效资本配置<br><br><strong style="color:var(--accent)">常见误解：</strong>不是“ROCE万能论”——它是初筛工具，之后还需稳健性、趋同模板、信号验证三层检查</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">多层次稳健性</div>
+<div class="ic-analogy">生物体通过基因冗余、蛋白质热稳定、发育可塑性等多层缓冲机制，实现“改变中的不变”。</div>
+<div class="ic-detail"><strong>立场：</strong>企业也需要客户分散、零负债、高壁垒、稳定管理等多层稳健性才能穿越危机并持续进化<br><br><strong style="color:var(--accent)">常见误解：</strong>稳健≠僵化——稳健性恰恰是进化能力的前提，恐龙稳健但缺乏“审慎风险”能力最终灭绝</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">近因与终极原因</div>
+<div class="ic-analogy">近因回答“怎样发生”，终极原因回答“为何存在”——混淆两者会导致错误的应对。</div>
+<div class="ic-detail"><strong>立场：</strong>宏观数据、股价波动、公司新闻都是近因；企业长期竞争力和盈利能力是终极原因。只分析终极原因。<br><br><strong style="color:var(--accent)">常见误解：</strong>不是“完全不看宏观”——是“不让宏观驱动投资决策”，恐慌中逆势买入恰恰需要识别宏观恐慌提供了什么机会</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">趋同进化与外部视角</div>
+<div class="ic-analogy">不同亲缘关系的物种在相似环境中独立演化出相同形态——自然有规律，历史会重演。</div>
+<div class="ic-detail"><strong>立场：</strong>投资前必须问“这个模式在别处成功过吗”——只投有多个时空验证的商业模式模板<br><br><strong style="color:var(--accent)">常见误解：</strong>不是“只投古老行业”——新兴行业缺乏趋同证据，所以避开；这是风险规避，不是偏见</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">累赘原理（高成本信号）</div>
+<div class="ic-analogy">只有代价高昂的信号才是诚实的——因为低质量个体负担不起造假成本。</div>
+<div class="ic-detail"><strong>立场：</strong>只相信十年业绩记录（高成本）和数月的传闻调研（高成本）；绝不相信新闻稿、路演、盈利指引（零成本信号）<br><br><strong style="color:var(--accent)">常见误解：</strong>不是“管理层都在撒谎”——是“即便诚实的陈述也是低成本信号，无法作为决策依据”</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">间断平衡与商业停滞</div>
+<div class="ic-analogy">物种形态长期停滞、偶有突变。同理，卓越企业长期保持卓越，糟糕企业长期保持糟糕。</div>
+<div class="ic-detail"><strong>立场：</strong>默认策略是不买入（因为大多数企业无法变卓越）；买入后默认不卖出（因为卓越企业会持续卓越）<br><br><strong style="color:var(--accent)">常见误解：</strong>“停滞”不意味着企业不增长——达乐公司2011-2021年营收增长2.5倍，但商业模式本质没变</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+<div class="idea-card" onclick="this.classList.toggle('expanded')">
+<div class="ic-label">生物复利与财富复利</div>
+<div class="ic-analogy">达尔文的大象推演：1%的选择优势经过3000代能改变整个种群——这是自然选择的数学本质。</div>
+<div class="ic-detail"><strong>立场：</strong>投资中少数赢家的复利增长足以覆盖数百次失误——贝森宾德数据：前1%的公司贡献了股市财富的74%<br><br><strong style="color:var(--accent)">常见误解：</strong>不是“不关心失败”——是要避免致命失败（I类错误），允许小失败（II类错误）被大赢家覆盖</div>
+<div class="ic-toggle">点击展开详情 ▾</div></div>
+</section>
+</div>
+<button class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+<footer>
+  <p>AI 辅助生成 · 蒸馏页是阅读地图，不是阅读终点——回原书</p>
+</footer>
+<script>
+(function(){
+"use strict";
+
+/* ===== TAB SWITCHING ===== */
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+  document.querySelectorAll("#main-tabs button").forEach(function(b){
+    b.classList.remove("active");
+    b.setAttribute("aria-selected", "false");
+  });
+  var panel = document.getElementById(id);
+  if (panel) { panel.classList.add("active"); panel.style.animation = "none"; panel.offsetHeight; panel.style.animation = ""; }
+  var btn = document.querySelector('#main-tabs button[data-tab="' + id + '"]');
+  if (btn) { btn.classList.add("active"); btn.setAttribute("aria-selected", "true"); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("main-tabs").addEventListener("click", function(e){
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  var tabId = btn.getAttribute("data-tab");
+  if (tabId) { switchTab(tabId); window.location.hash = tabId; }
+});
+
+/* ===== PROGRESS BAR ===== */
+window.addEventListener("scroll", function(){
+  var scrollTop = window.scrollY || document.documentElement.scrollTop;
+  var docH = document.documentElement.scrollHeight - window.innerHeight;
+  var pct = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
+});
+
+/* ===== BACK TO TOP ===== */
+var backBtn = document.getElementById("back-top");
+window.addEventListener("scroll", function(){
+  if (window.scrollY > 600) backBtn.classList.add("visible");
+  else backBtn.classList.remove("visible");
+});
+
+/* ===== EXPAND ALL / COLLAPSE ALL ===== */
+window.expandAll = function(){
+  document.querySelectorAll(".ch-card").forEach(function(c){ c.classList.add("expanded"); });
+};
+window.collapseAll = function(){
+  document.querySelectorAll(".ch-card").forEach(function(c){ c.classList.remove("expanded"); });
+};
+
+/* ===== INTERACTIVE MINDMAP ===== */
+var mmContainer = document.getElementById("mm-container");
+var mmSvg = document.getElementById("mm-svg");
+if (mmContainer && mmSvg) {
+  var viewBox = mmSvg.viewBox.baseVal;
+  var initX = viewBox.x, initY = viewBox.y, initW = viewBox.width, initH = viewBox.height;
+  var isDragging = false, startX, startY, dragX, dragY;
+  var scale = 1, minScale = 0.3, maxScale = 4;
+
+  function updateViewBox() {
+    var w = initW / scale, h = initH / scale;
+    var x = initX - dragX / scale, y = initY - dragY / scale;
+    mmSvg.setAttribute("viewBox", x + " " + y + " " + w + " " + h);
+  }
+
+  // Zoom
+  mmContainer.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -0.1 : 0.1;
+    scale = Math.max(minScale, Math.min(maxScale, scale + delta));
+    updateViewBox();
+  }, {passive: false});
+
+  // Pan
+  mmContainer.addEventListener("mousedown", function(e){
+    isDragging = true; startX = e.clientX; startY = e.clientY;
+    mmSvg.style.cursor = "grabbing";
+  });
+  window.addEventListener("mousemove", function(e){
+    if (!isDragging) return;
+    dragX += (startX - e.clientX); dragY += (startY - e.clientY);
+    startX = e.clientX; startY = e.clientY;
+    updateViewBox();
+  });
+  window.addEventListener("mouseup", function(){
+    isDragging = false; mmSvg.style.cursor = "grab";
+  });
+
+  // Double-click reset
+  mmContainer.addEventListener("dblclick", function(){ mmReset(); });
+
+  // Controls
+  window.mmZoomIn = function(){ scale = Math.min(maxScale, scale + 0.2); updateViewBox(); };
+  window.mmZoomOut = function(){ scale = Math.max(minScale, scale - 0.2); updateViewBox(); };
+  window.mmReset = function(){ scale = 1; dragX = 0; dragY = 0; updateViewBox(); };
+  window.mmFullscreen = function(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else mmContainer.requestFullscreen();
+  };
+
+  // Node click - switch to chapter tab
+  mmContainer.addEventListener("click", function(e){
+    var node = e.target.closest(".mm-node");
+    if (!node) return;
+    var chapterNo = parseInt(node.getAttribute("data-chapter"));
+    if (!chapterNo) return;
+    // Ignore drags
+    if (Math.abs(e.clientX - (dragStartX||e.clientX)) > 5 || Math.abs(e.clientY - (dragStartY||e.clientY)) > 5) return;
+    switchTab("full");
+    setTimeout(function(){
+      var el = document.getElementById("ch-" + chapterNo);
+      if (el) {
+        el.classList.add("expanded");
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 200);
+  });
+  // Keyboard: F for fullscreen
+  window.addEventListener("keydown", function(e){
+    if (e.key === "f" || e.key === "F") {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      mmFullscreen();
+    }
+  });
+}
+
+/* ===== HASH NAVIGATION ===== */
+function handleHash() {
+  var h = window.location.hash.slice(1);
+  if (h && document.getElementById(h)) switchTab(h);
+}
+window.addEventListener("hashchange", handleHash);
+if (window.location.hash) setTimeout(handleHash, 100);
+
+})();
+</script>
+</body>
+</html>
